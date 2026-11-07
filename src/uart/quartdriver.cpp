@@ -44,7 +44,7 @@ bool QUartDriver::unloadHook()
 {
     Q_D(QUartDriver);
 
-    for(auto dev : d->_devices)
+    for(auto dev : std::as_const(d->_devices))
         dev->deleteLater();
     d->_devices.clear();
 

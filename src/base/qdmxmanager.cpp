@@ -52,7 +52,7 @@ void QDmxManagerPrivate::createDrivers()
     _allDrivers << new QDmxUsbDriver(q);
     _allDrivers << new QUartDriver(q);
 
-    for(auto dr : _allDrivers)
+    for(auto dr : std::as_const(_allDrivers))
     {
         QObject::connect(dr, &QDmxDriver::availableDevicesChanged,
                          q,  &QDmxManager::availableDevicesChanged);
@@ -156,8 +156,17 @@ QDmxManager::~QDmxManager()
 
 QDmxManager* QDmxManager::instance()
 {
+/*
+    static QDmxManager* inst = nullptr;
+
+    if(!inst)
+        inst = new QDmxManager(QCoreApplication::instance());
+
+    return inst;
+/*/    
     static QDmxManager inst;
     return &inst;
+//*/
 }
 
 bool QDmxManager::init()
@@ -165,7 +174,7 @@ bool QDmxManager::init()
     Q_D(QDmxManager);
 
     bool success = true;
-    for(auto d : qAsConst(d->_allDrivers))
+    for(auto d : std::as_const(d->_allDrivers))
         success &= d->load();
 
     d->_initialised = success;
@@ -187,14 +196,14 @@ bool QDmxManager::teardown()
     bool success = true;
 
     auto inputUniverse = d->_inputPatch.keys();
-    for(quint8 u : qAsConst(inputUniverse))
+    for(quint8 u : std::as_const(inputUniverse))
         success &= unpatch(Input, u);
 
     auto outputUniverse = d->_outputPatch.keys();
-    for(quint8 u : qAsConst(outputUniverse))
+    for(quint8 u : std::as_const(outputUniverse))
         success &= unpatch(Output, u);
 
-    for(auto d : qAsConst(d->_allDrivers))
+    for(auto d : std::as_const(d->_allDrivers))
     {
         if(d->isLoaded())
             success &= d->unload();
@@ -265,7 +274,7 @@ QList<QDmxDevice*> QDmxManager::availableDevices() const
     QList<QDmxDevice*> r;
 
     auto drivers = availableDrivers();
-    for(auto* d : qAsConst(drivers))
+    for(auto* d : std::as_const(drivers))
         r << d->availableDevices();
 
     return r;
@@ -642,7 +651,7 @@ bool QDmxManager::unpatch(PortType portType, quint8 universe)
 
     patch.remove(universe);
 
-    for(auto d : devs)
+    for(auto d : std::as_const(devs))
     {
         if(portType == Input && !isPatched(Input, d))
         {
@@ -707,7 +716,7 @@ bool QDmxManager::unpatch(PortType portType, QDmxDevice* device)
     auto its = d->findPatchInfo(patch, device);
 
     QList<quint8> universes;
-    for(const auto& it : its)
+    for(const auto& it : std::as_const(its))
     {
         if(!universes.contains(it->universe))
             universes << it->universe;
@@ -726,7 +735,7 @@ bool QDmxManager::unpatch(PortType portType, QDmxDevice* device)
 
 
 
-    for(auto universe : universes)
+    for(auto universe : std::as_const(universes))
     {
         if(!patch.contains(universe))
         {

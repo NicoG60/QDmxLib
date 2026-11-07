@@ -103,7 +103,7 @@ bool QArtnetDriverPrivate::saveConfigHook(QJsonObject& config)
 
 void QArtnetDriverPrivate::sendPollReply()
 {
-    for(auto dev : _ifaces)
+    for(auto dev : std::as_const(_ifaces))
     {
         if(dev->isStarted())
             static_cast<QArtnetDevice*>(dev)->sendPollReply();

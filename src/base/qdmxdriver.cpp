@@ -93,7 +93,6 @@ QDmxDriver::QDmxDriver(QDmxManager* parent) :
 
 QDmxDriver::~QDmxDriver()
 {
-
 }
 
 QDmxManager* QDmxDriver::manager() const

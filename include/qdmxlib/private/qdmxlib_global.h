@@ -2,6 +2,7 @@
 #define QDMXLIB_GLOBAL_H
 
 #include <QtCore/qglobal.h>
+#include <functional>
 
 #if defined(QDMXLIB_LIBRARY)
 #  define QDMXLIB_EXPORT Q_DECL_EXPORT

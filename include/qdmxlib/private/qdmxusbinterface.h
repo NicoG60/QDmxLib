@@ -30,7 +30,7 @@ class QDmxUsbThread : public QThread
     Q_OBJECT
 
 public:
-    QDmxUsbThread(QDmxUsbDevice* device = nullptr);
+    QDmxUsbThread(QDmxUsbDevice* parent = nullptr);
 
     void gracefullyStop();
 

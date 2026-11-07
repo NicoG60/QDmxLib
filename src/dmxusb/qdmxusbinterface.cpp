@@ -26,7 +26,7 @@ bool QDmxUsbInterface::init()
     return true;
 }
 
-QDmxUsbThread::QDmxUsbThread(QDmxUsbDevice* device) : QThread(device) {}
+QDmxUsbThread::QDmxUsbThread(QDmxUsbDevice* parent) : QThread(parent) {}
 
 void QDmxUsbThread::gracefullyStop()
 {

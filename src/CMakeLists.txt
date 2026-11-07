@@ -124,6 +124,9 @@ if(${LibFTD2XX_FOUND})
     target_link_directories(QDmxLib PUBLIC ${LIBFTD2XX_LIBRARY_DIRS})
     target_link_libraries(QDmxLib PUBLIC ${LIBFTD2XX_LIBRARIES})
     target_include_directories(QDmxLib PUBLIC ${LIBFTD2XX_INCLUDE_DIRS})
+    set_target_properties(QDmxLib PROPERTIES
+        BUILD_RPATH "/usr/local/lib"
+        INSTALL_RPATH "@loader_path/../lib")
 endif()
 
 if(TARGET Qt::SerialPort)

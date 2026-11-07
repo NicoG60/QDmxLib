@@ -4,6 +4,7 @@
 
 #include <QUdpSocket>
 #include <QNetworkDatagram>
+#include <QDebug>
 #include <array>
 
 constexpr const int e131_universe_count = 4;

@@ -4,6 +4,7 @@
 
 #include <QThread>
 #include <QSerialPort>
+#include <QElapsedTimer>
 #include <QDebug>
 
 constexpr const int frameFreq = 30;

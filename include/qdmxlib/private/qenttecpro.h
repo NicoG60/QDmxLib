@@ -13,7 +13,7 @@ class QEnttecProInput : public QDmxUsbThread
     friend class QEnttecPro;
 
 protected:
-    QEnttecProInput(QEnttecPro* parent);
+    QEnttecProInput(QDmxUsbDevice* device);
 
 public:
     void run() override;

@@ -5,16 +5,15 @@
 
 #include <QElapsedTimer>
 
-QEnttecProInput::QEnttecProInput(QEnttecPro* parent) :
-    QDmxUsbThread(parent->_device)
+QEnttecProInput::QEnttecProInput(QDmxUsbDevice* device) :
+    QDmxUsbThread(device)
 {
 
 }
 
 void QEnttecProInput::run()
 {
-    auto enttec = dynamic_cast<QEnttecPro*>(parent());
-    auto device = enttec->_device;
+    auto device = dynamic_cast<QDmxUsbDevice*>(parent());
 
     QByteArray data;
 
@@ -87,7 +86,7 @@ bool QEnttecProInput::readData(QDmxUsbDevice* device, QByteArray& data)
 QEnttecPro::QEnttecPro(QDmxUsbDevice* device) :
     QDmxUsbThread(device),
     QDmxUsbInterface(device),
-    _inputThread(new QEnttecProInput(this))
+    _inputThread(new QEnttecProInput(device))
 {
 
 }
@@ -148,15 +147,13 @@ bool QEnttecPro::open()
 
 bool QEnttecPro::close()
 {
-    if(!isOpen())
-        return true;
-
-    gracefullyStop();
+    if(isRunning())
+        gracefullyStop();
 
     if(_inputThread->isRunning())
         _inputThread->gracefullyStop();
 
-    return _backend->close();
+    return _backend->isOpen() ? _backend->close() : true;
 }
 
 bool QEnttecPro::isOpen()

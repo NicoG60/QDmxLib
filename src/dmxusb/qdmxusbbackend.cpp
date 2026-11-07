@@ -81,7 +81,7 @@ bool QDmxUsbBackend::clear(QDmxUsbDevice::Backend backend,
 {
     bool shouldEmit = false;
 
-    for(auto it = devices.cbegin(); it != devices.cend();)
+    for(auto it = devices.begin(); it != devices.end();)
     {
         auto dev = *it;
         if(dev->backend() != backend)
@@ -102,7 +102,7 @@ bool QDmxUsbBackend::clear(QDmxUsbDevice::Backend backend,
         if(m->isPatched(dev))
             m->unpatch(dev);
 
-        devices.erase(it);
+        it = devices.erase(it);
         dev->deleteLater();
     }
 

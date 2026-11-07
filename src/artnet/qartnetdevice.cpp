@@ -7,6 +7,8 @@
 #include <QTimer>
 #include <QElapsedTimer>
 #include <QRandomGenerator>
+#include <QMultiMap>
+#include <QDebug>
 #include <array>
 
 constexpr const int     artnet_universe_count   = 4;

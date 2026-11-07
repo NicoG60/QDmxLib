@@ -79,7 +79,7 @@ void QDmxUsbDevicePrivate::init()
         _inputCount = 0;
         _iface = new QNanoDmx(q);
     }
-#if defined(Q_WS_X11) || defined(Q_OS_LINUX) || defined(Q_OS_OSX)
+#if defined(Q_WS_X11) || defined(Q_OS_LINUX) || defined(Q_OS_MACOS)
     else if (_vendorId == dmxusb_details::atmel_vid &&
              _productId == dmxusb_details::nanodmx_pid)
     {
