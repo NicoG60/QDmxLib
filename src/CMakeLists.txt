@@ -1,38 +1,38 @@
 set(HEADERS
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxlib_global.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxmanager.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxdriver.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxdriver_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxdevice.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxdevice_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdriver.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdriver_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdevice.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdevice_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qartnetdriver.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qartnetdevice.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qe131driver.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qe131device.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbdriver.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbdevice.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbdevice_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbbackend_p.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbglobal.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qdmxusbinterface.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qopendmx.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qenttecpro.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qeuroliteusbdmxpro.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qnanodmx.h
-    ${BUILD_INCLUDE}/qdmxlib/private/qvinceusbdmx.h
-    ${BUILD_INCLUDE}/qdmxlib/QDmxManager
-    ${BUILD_INCLUDE}/qdmxlib/QDmxDriver
-    ${BUILD_INCLUDE}/qdmxlib/QDmxDevice
-    ${BUILD_INCLUDE}/qdmxlib/QArtnetDriver
-    ${BUILD_INCLUDE}/qdmxlib/QArtnetDevice
-    ${BUILD_INCLUDE}/qdmxlib/QE131Driver
-    ${BUILD_INCLUDE}/qdmxlib/QE131Device
-    ${BUILD_INCLUDE}/qdmxlib/QDmxUsbDriver
-    ${BUILD_INCLUDE}/qdmxlib/QDmxUsbDevice
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxlib_global.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxmanager.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxdriver.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxdriver_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxdevice.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxdevice_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdriver.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdriver_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdevice.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxgenericnetworkdevice_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qartnetdriver.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qartnetdevice.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qe131driver.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qe131device.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbdriver.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbdevice.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbdevice_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbbackend_p.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbglobal.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxusbinterface.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qopendmx.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qenttecpro.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qeuroliteusbdmxpro.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qnanodmx.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qvinceusbdmx.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxManager
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxDriver
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxDevice
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QArtnetDriver
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QArtnetDevice
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QE131Driver
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QE131Device
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxUsbDriver
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxUsbDevice
 )
 
 set(SOURCES
@@ -67,10 +67,10 @@ if(TARGET Qt::SerialPort)
     )
 
     list(APPEND HEADERS
-        ${BUILD_INCLUDE}/qdmxlib/private/quartdriver.h
-        ${BUILD_INCLUDE}/qdmxlib/private/quartdevice.h
-        ${BUILD_INCLUDE}/qdmxlib/QUartDriver
-        ${BUILD_INCLUDE}/qdmxlib/QUartDevice
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/quartdriver.h
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/quartdevice.h
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QUartDriver
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QUartDevice
     )
 endif()
 
@@ -81,26 +81,26 @@ if(UNIX AND NOT APPLE)
     )
 
     list(APPEND HEADERS
-        ${BUILD_INCLUDE}/qdmxlib/private/qdmx4linuxdriver.h
-        ${BUILD_INCLUDE}/qdmxlib/private/qdmx4linuxdevice.h
-        ${BUILD_INCLUDE}/qdmxlib/QDmx4LinuxDriver
-        ${BUILD_INCLUDE}/qdmxlib/QDmx4LinuxDevice
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmx4linuxdriver.h
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmx4linuxdevice.h
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmx4LinuxDriver
+        ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmx4LinuxDevice
     )
 endif()
 
 if(${LibFTDI1_FOUND})
     list(APPEND SOURCES dmxusb/qdmxftdibackend.cpp)
-    list(APPEND HEADERS ${BUILD_INCLUDE}/qdmxlib/private/qdmxftdibackend_p.h)
+    list(APPEND HEADERS ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxftdibackend_p.h)
 endif()
 
 if(${LibFTD2XX_FOUND})
     list(APPEND SOURCES dmxusb/qdmxftd2xxbackend.cpp)
-    list(APPEND HEADERS ${BUILD_INCLUDE}/qdmxlib/private/qdmxftd2xxbackend_p.h)
+    list(APPEND HEADERS ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxftd2xxbackend_p.h)
 endif()
 
 if(TARGET Qt::SerialPort)
     list(APPEND SOURCES dmxusb/qdmxserialbackend.cpp)
-    list(APPEND HEADERS ${BUILD_INCLUDE}/qdmxlib/private/qdmxserialbackend_p.h)
+    list(APPEND HEADERS ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxserialbackend_p.h)
 endif()
 
 add_library(QDmxLib ${HEADERS} ${SOURCES})
@@ -138,14 +138,14 @@ endif()
 target_include_directories(
     QDmxLib
     PUBLIC
-        $<BUILD_INTERFACE:${BUILD_INCLUDE}>
-        $<INSTALL_INTERFACE:${INCLUDE_DEST}>
+        $<BUILD_INTERFACE:${QDMXLIB_BUILD_INCLUDE}>
+        $<INSTALL_INTERFACE:${QDMXLIB_INCLUDE_DEST}>
     PRIVATE
         ${${Qt}Core_PRIVATE_INCLUDE_DIRS}
 )
 
 # install
 if(${QDMXLIB_INSTALL})
-    install(TARGETS QDmxLib EXPORT QDmxLib DESTINATION ${LIB_DEST})
-    install(FILES ${BASE_HEADERS} DESTINATION ${INCLUDE_DEST})
+    install(TARGETS QDmxLib EXPORT QDmxLib DESTINATION ${QDMXLIB_LIB_DEST})
+    install(FILES ${HEADERS} DESTINATION ${QDMXLIB_INCLUDE_DEST})
 endif()

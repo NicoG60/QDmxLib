@@ -80,16 +80,16 @@ if(${QDMXLIB_BUILD_TESTS})
     add_subdirectory(tests)
 endif()
 
-set(BUILD_INCLUDE "${QDMXLIB_SOURCE_DIR}/include")
+set(QDMXLIB_BUILD_INCLUDE "${QDMXLIB_SOURCE_DIR}/include")
 
 #install var
-set(INCLUDE_DEST "include/qdmxlib-${QDMXLIB_VERSION}")
-set(LIB_DEST "lib/qdmxlib-${QDMXLIB_VERSION}")
+set(QDMXLIB_INCLUDE_DEST "include/qdmxlib-${QDMXLIB_VERSION}")
+set(QDMXLIB_LIB_DEST "lib/qdmxlib-${QDMXLIB_VERSION}")
 
 # add subdirs
 add_subdirectory(src)
 
 # install
 if(${QDMXLIB_INSTALL})
-    install(FILES qdmxlib-config.cmake DESTINATION ${LIB_DEST})
+    install(FILES qdmxlib-config.cmake DESTINATION ${QDMXLIB_LIB_DEST})
 endif()
