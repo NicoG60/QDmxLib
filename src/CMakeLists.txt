@@ -141,7 +141,7 @@ target_include_directories(
         $<BUILD_INTERFACE:${BUILD_INCLUDE}>
         $<INSTALL_INTERFACE:${INCLUDE_DEST}>
     PRIVATE
-        ${Qt5Core_PRIVATE_INCLUDE_DIRS}
+        ${${Qt}Core_PRIVATE_INCLUDE_DIRS}
 )
 
 # install
