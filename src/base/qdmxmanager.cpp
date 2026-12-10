@@ -153,7 +153,8 @@ QDmxManager::QDmxManager(QObject* parent) :
 
 QDmxManager::~QDmxManager()
 {
-    teardown();
+    if(d_func()->_initialised)
+        teardown();
 }
 
 QDmxManager* QDmxManager::instance()
