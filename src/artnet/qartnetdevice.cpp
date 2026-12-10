@@ -83,8 +83,8 @@ public:
 
     QUdpSocket* _socket = nullptr;
 
-    QTimer _dmxTimer;
-    QTimer _subscriberTimer;
+    QTimer* _dmxTimer = nullptr;
+    QTimer* _subscriberTimer = nullptr;
 
     std::array<quint8, artnet_universe_count> _inputSequence;
     std::array<quint8, artnet_universe_count> _outputSequence;
@@ -95,7 +95,9 @@ public:
 QArtnetDevicePrivate::QArtnetDevicePrivate(const QNetworkInterface& interface,
                                            const QNetworkAddressEntry& entry,
                                            QDmxDriver* driver) :
-    QDmxGenericNetworkDevicePrivate(interface, entry, driver)
+    QDmxGenericNetworkDevicePrivate(interface, entry, driver),
+    _dmxTimer(new QTimer),
+    _subscriberTimer(new QTimer)
 {
     _inputCount = artnet_universe_count;
     _outputCount = artnet_universe_count;
@@ -106,11 +108,11 @@ QArtnetDevicePrivate::QArtnetDevicePrivate(const QNetworkInterface& interface,
     for(auto& c : _outputSequence)
         c = 1;
 
-    _dmxTimer.setInterval(1000);
-    _dmxTimer.setTimerType(Qt::VeryCoarseTimer);
+    _dmxTimer->setInterval(1000);
+    _dmxTimer->setTimerType(Qt::VeryCoarseTimer);
 
-    _subscriberTimer.setInterval(10000);
-    _subscriberTimer.setTimerType(Qt::VeryCoarseTimer);
+    _subscriberTimer->setInterval(10000);
+    _subscriberTimer->setTimerType(Qt::VeryCoarseTimer);
 }
 
 QHostAddress QArtnetDevicePrivate::preferedArtnetAddress() const
@@ -388,24 +390,24 @@ QArtnetDevice::QArtnetDevice(const QNetworkInterface& interface,
     QDmxGenericNetworkDevice(*new QArtnetDevicePrivate(interface, entry, parent), parent)
 {
     Q_D(QArtnetDevice);
-    connect(&d->_dmxTimer, &QTimer::timeout,
+    connect(d->_dmxTimer, &QTimer::timeout,
             this, &QArtnetDevice::sendDmx);
 
-    connect(&d->_subscriberTimer, &QTimer::timeout,
+    connect(d->_subscriberTimer, &QTimer::timeout,
             this, &QArtnetDevice::checkSubscriptions);
 }
 
 void QArtnetDevice::setData(quint8 port, quint16 channel, quint8 data)
 {
     QDmxGenericNetworkDevice::setData(port, channel, data);
-    d_func()->_dmxTimer.start();
+    d_func()->_dmxTimer->start();
     sendDmx();
 }
 
 void QArtnetDevice::setData(quint8 port, quint16 channel, const QByteArray& data)
 {
     QDmxGenericNetworkDevice::setData(port, channel, data);
-    d_func()->_dmxTimer.start();
+    d_func()->_dmxTimer->start();
     sendDmx();
 }
 
@@ -530,8 +532,8 @@ bool QArtnetDevice::startHook()
     if(d->_socket->bind(QHostAddress::AnyIPv4, artnet_port, QUdpSocket::ShareAddress | QUdpSocket::ReuseAddressHint))
     {
         d->_socket->writeDatagram(d->artnetPoll(), d->_broadcast, artnet_port);
-        d->_dmxTimer.start();
-        d->_subscriberTimer.start();
+        d->_dmxTimer->start();
+        d->_subscriberTimer->start();
         return QDmxGenericNetworkDevice::startHook();
     }
     else
@@ -553,8 +555,8 @@ bool QArtnetDevice::stopHook()
     delete d->_socket;
     d->_socket = nullptr;
 
-    d->_dmxTimer.stop();
-    d->_subscriberTimer.stop();
+    d->_dmxTimer->stop();
+    d->_subscriberTimer->stop();
 
     return QDmxGenericNetworkDevice::stopHook();
 }

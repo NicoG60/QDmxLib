@@ -29,7 +29,7 @@ class QDmxUsbDriverPrivate : public QDmxDriverPrivate
 public:
     QDmxUsbDriverPrivate(QDmxManager* manager) :
         QDmxDriverPrivate(manager),
-        _pollTimer(new QTimer(q_func()))
+        _pollTimer(new QTimer)
     {}
 
     const QLoggingCategory& logCategory() const override { return qdmxlibUsbDriver(); }
@@ -41,7 +41,6 @@ public:
     // therefor we must use a dynamically allocated obejct
     // i dont like how that means theres  a window of execution where this has
     // been cleared by the application cleanup process but still can be accessed
-    //QPointer<QTimer> _pollTimer;
     QTimer* _pollTimer = nullptr;
     QList<QDmxUsbDevice*> _devices;
 };

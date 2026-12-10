@@ -19,10 +19,10 @@ public:
 
     void sendPollReply();
 
-    QString _shortName;
-    QString _longName;
+    QString _shortName = "QDmxLib";
+    QString _longName = "QDmxLib - ArtNet Driver";
 
-    QArtnetDriver::StyleCode _style;
+    QArtnetDriver::StyleCode _style = QArtnetDriver::Controller;
 
     QMap<QString, quint16> _artnetAddresses;
 };
