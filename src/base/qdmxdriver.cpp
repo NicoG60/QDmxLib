@@ -128,10 +128,13 @@ void QDmxDriver::setEnabled(bool en)
     {
         d->_enabled = en;
 
-        if(en)
-            loadHook();
-        else
-            unloadHook();
+        if(d->_loaded)
+        {
+            if(en)
+                enabledHook();
+            else
+                disabledHook();
+        }
 
         emit enableChanged(en);
     }
@@ -156,12 +159,7 @@ bool QDmxDriver::load()
     }
 
     if(d->_enabled)
-    {
-        if(!loadHook())
-            return false;
-    }
-    else
-        qCWarning(d->logCategory) << "driver is disabled.";
+        enabledHook();
 
     d->_loaded = true;
     emit loadedChanged(true);
@@ -184,10 +182,7 @@ bool QDmxDriver::unload()
         qCWarning(d->logCategory) << "driver failed to save to config.";
 
     if(d->_enabled)
-    {
-        if(!unloadHook())
-            return false;
-    }
+        disabledHook();
 
     d->_loaded = false;
     emit loadedChanged(false);
@@ -216,15 +211,15 @@ QList<QDmxDevice*> QDmxDummyDriver::availableDevices() const
         return {};
 }
 
-bool QDmxDummyDriver::loadHook()
+bool QDmxDummyDriver::enabledHook()
 {
     d_func()->_device = new QDmxDummyDevice(this);
-    return QDmxDriver::loadHook();
+    return QDmxDriver::enabledHook();
 }
 
-bool QDmxDummyDriver::unloadHook()
+bool QDmxDummyDriver::disabledHook()
 {
     d_func()->_device->deleteLater();
     d_func()->_device = nullptr;
-    return QDmxDriver::unloadHook();
+    return QDmxDriver::disabledHook();
 }

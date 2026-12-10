@@ -41,8 +41,8 @@ protected:
 
     std::unique_ptr<QDmxDriverPrivate> d_ptr;
 
-    virtual bool loadHook() { return true; }
-    virtual bool unloadHook() { return true; }
+    virtual bool enabledHook() { return true; }
+    virtual bool disabledHook() { return true; }
 };
 
 class QDmxDummyDriverPrivate;
@@ -61,8 +61,8 @@ public:
     QList<QDmxDevice*> availableDevices() const override;
 
 protected:
-    bool loadHook() override;
-    bool unloadHook() override;
+    bool enabledHook() override;
+    bool disabledHook() override;
 };
 
 #endif // QDMXDRIVER_H

@@ -18,8 +18,8 @@ public:
     QList<QDmxDevice*> availableDevices() const override;
 
 protected:
-    bool loadHook() override;
-    bool unloadHook() override;
+    bool enabledHook() override;
+    bool disabledHook() override;
 };
 
 #endif // QUARTDRIVER_H

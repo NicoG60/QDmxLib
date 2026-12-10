@@ -30,7 +30,7 @@ QList<QDmxDevice*> QUartDriver::availableDevices() const
     return d->convert(d->_devices);
 }
 
-bool QUartDriver::loadHook()
+bool QUartDriver::enabledHook()
 {
     Q_D(QUartDriver);
     for(const auto& info : QSerialPortInfo::availablePorts())
@@ -43,10 +43,10 @@ bool QUartDriver::loadHook()
         d->_devices << new QUartDevice(info, this);
     }
 
-    return QDmxDriver::loadHook();
+    return QDmxDriver::enabledHook();
 }
 
-bool QUartDriver::unloadHook()
+bool QUartDriver::disabledHook()
 {
     Q_D(QUartDriver);
 

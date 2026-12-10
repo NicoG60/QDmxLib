@@ -24,8 +24,8 @@ protected slots:
 protected:
     QDmxUsbDriver(QDmxUsbDriverPrivate& d, QDmxManager* parent);
 
-    bool loadHook() override;
-    bool unloadHook() override;
+    bool enabledHook() override;
+    bool disabledHook() override;
 };
 
 #endif // QDMXUSBDRIVER_H

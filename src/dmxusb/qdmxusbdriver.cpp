@@ -90,7 +90,7 @@ QDmxUsbDriver::QDmxUsbDriver(QDmxUsbDriverPrivate& d, QDmxManager* parent) :
 {
 }
 
-bool QDmxUsbDriver::loadHook()
+bool QDmxUsbDriver::enabledHook()
 {
     pollDevices(true);
 
@@ -99,7 +99,7 @@ bool QDmxUsbDriver::loadHook()
     return true;
 }
 
-bool QDmxUsbDriver::unloadHook()
+bool QDmxUsbDriver::disabledHook()
 {
     Q_D(QDmxUsbDriver);
 

@@ -31,17 +31,17 @@ QList<QDmxDevice*> QDmx4LinuxDriver::availableDevices() const
         return {};
 }
 
-bool QDmx4LinuxDriver::loadHook()
+bool QDmx4LinuxDriver::enabledHook()
 {
     Q_D(QDmx4LinuxDriver);
 
     if(QFile::exists("/dev/dmx"))
         d->_device = new QDmx4LinuxDevice(this);
 
-    return QDmxDriver::loadHook();
+    return QDmxDriver::enabledHook();
 }
 
-bool QDmx4LinuxDriver::unloadHook()
+bool QDmx4LinuxDriver::disabledHook()
 {
     Q_D(QDmx4LinuxDriver);
 

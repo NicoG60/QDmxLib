@@ -8,7 +8,7 @@ QList<QDmxDevice*> QDmxGenericNetworkDriver::availableDevices() const
     return d->convert(d->_ifaces);
 }
 
-bool QDmxGenericNetworkDriver::loadHook()
+bool QDmxGenericNetworkDriver::enabledHook()
 {
     Q_D(QDmxGenericNetworkDriver);
 
@@ -24,10 +24,10 @@ bool QDmxGenericNetworkDriver::loadHook()
         }
     }
 
-    return QDmxDriver::loadHook();
+    return QDmxDriver::enabledHook();
 }
 
-bool QDmxGenericNetworkDriver::unloadHook()
+bool QDmxGenericNetworkDriver::disabledHook()
 {
     Q_D(QDmxGenericNetworkDriver);
 
@@ -35,7 +35,7 @@ bool QDmxGenericNetworkDriver::unloadHook()
         i->deleteLater();
     d->_ifaces.clear();
 
-    return QDmxDriver::unloadHook();
+    return QDmxDriver::disabledHook();
 }
 
 QDmxGenericNetworkDriver::QDmxGenericNetworkDriver(QDmxGenericNetworkDriverPrivate& d,
