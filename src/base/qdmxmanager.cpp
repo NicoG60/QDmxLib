@@ -811,6 +811,24 @@ bool QDmxManager::unpatch(PortType portType, QDmxDriver* driver)
     return success;
 }
 
+QList<QDmxManager::PatchInfo> QDmxManager::patchInfo(PortType portType) const
+{
+    Q_D(const QDmxManager);
+    if(portType == Input)
+        return d->_inputPatch.values();
+    else
+        return d->_outputPatch.values();
+}
+
+QList<QDmxManager::PatchInfo> QDmxManager::patchInfo(PortType portType, quint8 universe) const
+{
+    Q_D(const QDmxManager);
+    if(portType == Input)
+        return d->_inputPatch.values(universe);
+    else
+        return d->_outputPatch.values(universe);
+}
+
 QByteArray QDmxManager::readInputData(quint8 universe) const
 {
     return d_func()->_inputData.value(universe);

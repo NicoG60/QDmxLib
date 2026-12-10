@@ -125,6 +125,9 @@ public:
     bool unpatch(PortType portType, const QString& driver);
     bool unpatch(PortType portType, QDmxDriver* driver);
 
+    QList<PatchInfo> patchInfo(PortType portType) const;
+    QList<PatchInfo> patchInfo(PortType portType, quint8 universe) const;
+
     QByteArray readInputData(quint8 universe) const;
     QByteArray readOutputData(quint8 universe) const;
 
