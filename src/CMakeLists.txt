@@ -24,6 +24,7 @@ set(HEADERS
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qeuroliteusbdmxpro.h
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qnanodmx.h
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qvinceusbdmx.h
+    ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/utils.h
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxManager
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxDriver
     ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/QDmxDevice
@@ -88,12 +89,12 @@ if(UNIX AND NOT APPLE)
     )
 endif()
 
-if(${LibFTDI1_FOUND})
+if(FTDI1_FOUND)
     list(APPEND SOURCES dmxusb/qdmxftdibackend.cpp)
     list(APPEND HEADERS ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxftdibackend_p.h)
 endif()
 
-if(${LibFTD2XX_FOUND})
+if(FTD2XX_FOUND)
     list(APPEND SOURCES dmxusb/qdmxftd2xxbackend.cpp)
     list(APPEND HEADERS ${QDMXLIB_BUILD_INCLUDE}/qdmxlib/private/qdmxftd2xxbackend_p.h)
 endif()
@@ -110,29 +111,22 @@ target_compile_definitions(QDmxLib PRIVATE GIT_VERSION=${GIT_VERSION})
 target_link_libraries(QDmxLib PUBLIC Qt::Core Qt::Network)
 target_include_directories(QDmxLib PRIVATE ${${Qt}Core_PRIVATE_INCLUDE_DIRS})
 
-if(${LibFTDI1_FOUND})
+if(FTDI1_FOUND)
     message(STATUS "Build with FTDI support")
     target_compile_definitions(QDmxLib PRIVATE QDMXLIB_HAS_FTDI)
-    target_link_directories(QDmxLib PUBLIC ${LIBFTDI_LIBRARY_DIRS})
-    target_link_libraries(QDmxLib PUBLIC ${LIBFTDI_LIBRARIES})
-    target_include_directories(QDmxLib PUBLIC ${LIBFTDI_INCLUDE_DIRS} "/usr/local/include/libusb-1.0")
+    target_link_libraries(QDmxLib PRIVATE FTDI::ftdi1)
 endif()
 
-if(${LibFTD2XX_FOUND})
-    message(STATUS "Build with FTD2XX support")
-    target_compile_definitions(QDmxLib PRIVATE QDMXLIB_HAS_FTD2XX)
-    target_link_directories(QDmxLib PUBLIC ${LIBFTD2XX_LIBRARY_DIRS})
-    target_link_libraries(QDmxLib PUBLIC ${LIBFTD2XX_LIBRARIES})
-    target_include_directories(QDmxLib PUBLIC ${LIBFTD2XX_INCLUDE_DIRS})
-    set_target_properties(QDmxLib PROPERTIES
-        BUILD_RPATH "/usr/local/lib"
-        INSTALL_RPATH "@loader_path/../lib")
+if(FTD2XX_FOUND)
+message(STATUS "Build with FTD2XX support")
+    target_link_libraries(QDmxLib PRIVATE FTDI::ftd2xx)
+    target_compile_definitions(QDmxLib PRIVATE HAVE_FTD2XX)
 endif()
 
 if(TARGET Qt::SerialPort)
     message(STATUS "Build with Qt Serial support")
     target_compile_definitions(QDmxLib PRIVATE QDMXLIB_HAS_QTSERIAL)
-    target_link_libraries(QDmxLib PUBLIC Qt::SerialPort)
+    target_link_libraries(QDmxLib PRIVATE Qt::SerialPort)
 endif()
 
 target_include_directories(

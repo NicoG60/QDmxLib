@@ -13,7 +13,6 @@ class Q_DECL_EXPORT QDmxDriver : public QObject
     Q_DECLARE_PRIVATE(QDmxDriver)
 
 public:
-    QDmxDriver(QDmxManager* parent = nullptr);
     ~QDmxDriver() override;
 
     virtual QString name() const = 0;

@@ -5,6 +5,7 @@
 
 #include <QTimer>
 #include <QPointer>
+#include <QLoggingCategory>
 
 #ifdef QDMXLIB_HAS_FTDI
 #include <qdmxlib/private/qdmxftdibackend_p.h>
@@ -19,6 +20,8 @@
 #include <qdmxlib/private/qdmxserialbackend_p.h>
 #endif
 
+Q_LOGGING_CATEGORY(qdmxlibUsbDriver, "qdmxlib.driver.usb");
+
 class QDmxUsbDriverPrivate : public QDmxDriverPrivate
 {
     Q_DECLARE_PUBLIC(QDmxUsbDriver);
@@ -29,7 +32,9 @@ public:
         _pollTimer(new QTimer(q_func()))
     {}
 
-    // got to have that in a QPointer otherwise it gets deleted twice...
+    const QLoggingCategory& logCategory() const override { return qdmxlibUsbDriver(); }
+
+    // got to have that as a pointer otherwise it gets deleted twice...
     // the reasoning being that it gets clears by QCoreApplication when it's
     // deleting all its children (or all the object created without a parent)
     // and then gets cleared up again when this very object gets destructed

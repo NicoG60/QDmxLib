@@ -9,6 +9,10 @@
 #include <qdmxlib/private/qnanodmx.h>
 #include <qdmxlib/private/qvinceusbdmx.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUsbDevice, "qdmxlib.device.usb");
+
 void QDmxUsbDevicePrivate::init()
 {
     Q_Q(QDmxUsbDevice);
@@ -25,10 +29,10 @@ void QDmxUsbDevicePrivate::init()
         int ESTAID = 0;
         int DEVID = 0;
         QString manName = _backend->readLabel(dmxusb_details::dmxking_usb_device_manufacturer, ESTAID);
-        qDebug() << "--------> Device Manufacturer: " << manName;
+        qCDebug(qdmxlibUsbDevice) << "--------> Device Manufacturer: " << manName;
         QString devName = _backend->readLabel(dmxusb_details::dmxking_usb_device_name, DEVID);
-        qDebug() << "--------> Device Name: " << devName;
-        qDebug() << "--------> ESTA Code: " << QString::number(ESTAID, 16) << ", Device ID: " << QString::number(DEVID, 16);
+        qCDebug(qdmxlibUsbDevice) << "--------> Device Name: " << devName;
+        qCDebug(qdmxlibUsbDevice) << "--------> ESTA Code: " << QString::number(ESTAID, 16) << ", Device ID: " << QString::number(DEVID, 16);
         if (ESTAID == dmxusb_details::dmxking_esta_id)
         {
             if (DEVID == dmxusb_details::ultradmx_pro_dev_id)

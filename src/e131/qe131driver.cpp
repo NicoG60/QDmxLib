@@ -2,6 +2,10 @@
 #include <qdmxlib/private/qe131device.h>
 #include <qdmxlib/private/qdmxgenericnetworkdriver_p.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibE313Driver, "qdmxlib.driver.e131");
+
 class QE131DriverPrivate : public QDmxGenericNetworkDriverPrivate
 {
     Q_DECLARE_PUBLIC(QE131Driver)
@@ -10,6 +14,8 @@ public:
     QE131DriverPrivate(QDmxManager* manager) :
         QDmxGenericNetworkDriverPrivate(manager)
     {}
+
+    const QLoggingCategory& logCategory() const override { return qdmxlibE313Driver(); }
 
     bool loadConfigHook(const QJsonObject& config) override;
     bool saveConfigHook(QJsonObject& config) override;

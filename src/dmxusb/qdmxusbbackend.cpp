@@ -3,6 +3,10 @@
 #include <qdmxlib/private/qdmxusbglobal.h>
 #include <qdmxlib/private/qdmxmanager.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUsbBackend, "qdmxlib.device.usb.backend");
+
 QDmxUsbBackend::QDmxUsbBackend(QDmxUsbDevicePrivate* device) :
     _d(device)
 {
@@ -63,7 +67,7 @@ bool QDmxUsbBackend::dealWith(QList<QDmxUsbDevice*>& devices,
     {
         // Not found in the existing devices
         auto dev = new QDmxUsbDevice(name, serial, vendor, vid, pid, id, backend, parent);
-        qDebug() << "[dmxusb] New device detected:"
+        qCDebug(qdmxlibUsbBackend) << "New device detected:"
                  << dev->name()
                  << dev->serialNumber()
                  << QString::number(dev->vendorId(), 16)

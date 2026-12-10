@@ -5,6 +5,10 @@
 
 #include <QElapsedTimer>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibEnttecDevice, "qdmxlib.device.usb.enttec");
+
 QEnttecProInput::QEnttecProInput(QDmxUsbDevice* device) :
     QDmxUsbThread(device)
 {
@@ -59,9 +63,9 @@ bool QEnttecProInput::readData(QDmxUsbDevice* device, QByteArray& data)
         return false;
 
     if (byte & 0x01)
-        qWarning() << "[enttecpro] Device receive queue overflowed";
+        qCWarning(qdmxlibEnttecDevice) << "Device receive queue overflowed";
     else if (byte & 0x02)
-        qWarning() << "[enttecpro] Device receive overrun occurred";
+        qCWarning(qdmxlibEnttecDevice) << "Device receive overrun occurred";
 
     // Check DMX startcode
     byte = backend->readByte(&ok);
@@ -69,7 +73,7 @@ bool QEnttecProInput::readData(QDmxUsbDevice* device, QByteArray& data)
         return false;
 
     if (byte != 0x00)
-        qWarning() << "[enttecpro] Non-standard DMX startcode received:" << QString::number(byte, 16);
+        qCWarning(qdmxlibEnttecDevice) << "Non-standard DMX startcode received:" << QString::number(byte, 16);
     dataLength -= 2;
 
     data.clear();
@@ -117,7 +121,7 @@ bool QEnttecPro::open()
         /* Write "Set API Key Request" message */
         if(!_backend->write(request))
         {
-            qWarning() << "[enttecpro]" << _device->name() << "Failed to configure ports";
+            qCWarning(qdmxlibEnttecDevice) << _device->name() << "Failed to configure ports";
             return false;
         }
 
@@ -133,7 +137,7 @@ bool QEnttecPro::open()
         /* Write "Set Port Assignment Request" message */
         if(!_backend->write(request))
         {
-            qWarning() << "[enttecpro]" << _device->name() << "Failed to configure ports";
+            qCWarning(qdmxlibEnttecDevice) << _device->name() << "Failed to configure ports";
             return false;
         }
     }

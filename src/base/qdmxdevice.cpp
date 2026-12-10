@@ -3,6 +3,9 @@
 
 #include <QMutexLocker>
 #include <QDebug>
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibDeviceCategory, "qdmxlib.device");
 
 class QDmxDummyDevicePrivate : public QDmxDevicePrivate
 {
@@ -110,7 +113,7 @@ bool QDmxDevice::start()
 
     if(d->_started)
     {
-        qWarning() << "[device]" << name() << "is already started.";
+        qCWarning(qdmxlibDeviceCategory) << name() << "is already started.";
         return true;
     }
 
@@ -129,7 +132,7 @@ bool QDmxDevice::stop()
 
     if(!d->_started)
     {
-        qWarning() << "[device]" << name() << "is already stopped.";
+        qCWarning(qdmxlibDeviceCategory) << name() << "is already stopped.";
         return true;
     }
 

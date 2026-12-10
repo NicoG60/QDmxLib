@@ -2,8 +2,13 @@
 #include <qdmxlib/private/qdmxusbdevice_p.h>
 #include <qdmxlib/private/qdmxdriver.h>
 #include <qdmxlib/private/qdmxusbglobal.h>
+#include <qdmxlib/private/utils.h>
 
 #include <ftd2xx.h>
+
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUsbFtd2xxBackend, "qdmxlib.device.usb.backend.ftd2xx");
 
 QDmxFTD2XXBackend::QDmxFTD2XXBackend(QDmxUsbDevicePrivate* device) :
     QDmxUsbBackend(device)
@@ -25,16 +30,16 @@ bool QDmxFTD2XXBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDrive
 
     if(FT_CreateDeviceInfoList(&count) != FT_OK || count < 0)
     {
-        qWarning() << "[ftd2xx] Error create device lise";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Error create device lise";
         return false;
     }
 
     FT_DEVICE_LIST_INFO_NODE* devInfo = new FT_DEVICE_LIST_INFO_NODE[count];
-    QDmxFinally f([devInfo](){ delete[] devInfo; });
+    Finally f([devInfo](){ delete[] devInfo; });
 
     if(FT_GetDeviceInfoList(devInfo, &count) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to get device info list";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to get device info list";
         return false;
     }
 
@@ -76,33 +81,33 @@ QByteArray QDmxFTD2XXBackend::readLabel(quint8 label, int& code)
 
     if(FT_Open(_d->_id, &handle) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to open device";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to open device";
         return {};
     }
 
-    QDmxFinally f([handle](){ FT_Close(handle); });
+    Finally f([handle](){ FT_Close(handle); });
 
     if(FT_ResetDevice(handle) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to reset device";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to reset device";
         return {};
     }
 
     if(FT_SetBaudRate(handle, 250000u) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to set baud rate";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to set baud rate";
         return {};
     }
 
     if(FT_SetDataCharacteristics(handle, FT_BITS_8, FT_STOP_BITS_2, FT_PARITY_NONE) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to set bus characteristics";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to set bus characteristics";
         return {};
     }
 
     if(FT_SetFlowControl(handle, 0, 0, 0) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to set flow control";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to set flow control";
         return {};
     }
 
@@ -116,13 +121,13 @@ QByteArray QDmxFTD2XXBackend::readLabel(quint8 label, int& code)
     DWORD written = 0;
     if (FT_Write(handle, (char*) request.data(), request.size(), &written) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Cannot write to device";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Cannot write to device";
         return {};
     }
 
     if (written == 0)
     {
-        qWarning() << "[ftd2xx] Cannot write to device";
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Cannot write to device";
         return {};
     }
 
@@ -134,7 +139,7 @@ QByteArray QDmxFTD2XXBackend::readLabel(quint8 label, int& code)
 
     if ((quint8)array[0] != dmxusb_details::enttec_pro_start_of_msg)
     {
-        qWarning() << "[ftd2xx] Reply message wrong start code: " << QString::number(array[0], 16);
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Reply message wrong start code: " << QString::number(array[0], 16);
         return {};
     }
 
@@ -152,13 +157,13 @@ bool QDmxFTD2XXBackend::open()
 
     if(FT_Open(_d->_id, &_handle) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Error opening" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Error opening" << _d->_name;
         return false;
     }
 
     if(FT_GetLatencyTimer(_handle, &_latency) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Error getting latency for" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Error getting latency for" << _d->_name;
         _latency = 16;
     }
 
@@ -243,7 +248,7 @@ QByteArray QDmxFTD2XXBackend::read(int size)
 
     if(FT_GetStatus(_handle, &RxBytes, &TxBytes, &event) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to get bus status for" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to get bus status for" << _d->_name;
         return {};
     }
 
@@ -253,7 +258,7 @@ QByteArray QDmxFTD2XXBackend::read(int size)
     DWORD read = 0;
     if(FT_Read(_handle, data.data(), data.size(), &read) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to read" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to read" << _d->_name;
         return {};
     }
 
@@ -268,7 +273,7 @@ quint8 QDmxFTD2XXBackend::readByte(bool* ok)
 
     if(FT_GetStatus(_handle, &RxBytes, &TxBytes, &event) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to get bus status for" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to get bus status for" << _d->_name;
         return {};
     }
 
@@ -277,7 +282,7 @@ quint8 QDmxFTD2XXBackend::readByte(bool* ok)
 
     if(FT_Read(_handle, &byte, 1, &read) != FT_OK)
     {
-        qWarning() << "[ftd2xx] Unable to read" << _d->_name;
+       qCWarning(qdmxlibUsbFtd2xxBackend) << "Unable to read" << _d->_name;
         return {};
     }
 

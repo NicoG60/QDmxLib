@@ -2,12 +2,18 @@
 #include <qdmxlib/private/quartdevice.h>
 #include <qdmxlib/private/qdmxdriver_p.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUartDriver, "qdmxlib.driver.uart");
+
 class QUartDriverPrivate : public QDmxDriverPrivate
 {
     Q_DECLARE_PUBLIC(QUartDriver);
 
 public:
     QUartDriverPrivate(QDmxManager* manager) : QDmxDriverPrivate(manager) {}
+
+    const QLoggingCategory& logCategory() const override { return qdmxlibUartDriver(); }
 
     QList<QUartDevice*> _devices;
 };

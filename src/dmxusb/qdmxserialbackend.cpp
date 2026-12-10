@@ -2,6 +2,10 @@
 #include <qdmxlib/private/qdmxusbdevice_p.h>
 #include <qdmxlib/private/qdmxusbglobal.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUsbSerialBackend, "qdmxlib.device.usb.backend.serial");
+
 QDmxSerialBackend::QDmxSerialBackend(QDmxUsbDevicePrivate* device) :
     QDmxUsbBackend(device)
 {
@@ -76,7 +80,7 @@ QByteArray QDmxSerialBackend::readLabel(quint8 label, int& code)
 
     if (serial.write(request) < 0)
     {
-        qWarning() << "[usbserial]" << _d->_name << "Cannot write data to device";
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << "Cannot write data to device";
         return {};
     }
     serial.waitForBytesWritten(20);
@@ -89,7 +93,7 @@ QByteArray QDmxSerialBackend::readLabel(quint8 label, int& code)
 
     if ((quint8)array[0] != dmxusb_details::enttec_pro_start_of_msg)
     {
-        qWarning() << "[usbserial]" << _d->_name << "Reply message wrong start code: " << QString::number(array[0], 16);
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << "Reply message wrong start code: " << QString::number(array[0], 16);
         return {};
     }
 
@@ -111,7 +115,7 @@ bool QDmxSerialBackend::open()
 
     if(!_serial)
     {
-        qWarning() << "[usbserial]" << _d->_name << "Cannot create serial port";
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << "Cannot create serial port";
         return false;
     }
 
@@ -119,7 +123,7 @@ bool QDmxSerialBackend::open()
     {
         _serial->deleteLater();
         _serial = nullptr;
-        qWarning() << "[usbserial]" << _d->_name << "Cannot open serial port";
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << "Cannot open serial port";
         return false;
     }
 
@@ -154,7 +158,7 @@ bool QDmxSerialBackend::reset()
 {
     if(!_serial->clear())
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -165,19 +169,19 @@ bool QDmxSerialBackend::setLineProperty()
 {
     if(!_serial->setDataBits(QSerialPort::Data8))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
     if(!_serial->setStopBits(QSerialPort::TwoStop))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
     if(!_serial->setParity(QSerialPort::NoParity))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -188,7 +192,7 @@ bool QDmxSerialBackend::setBaudRate()
 {
     if(!_serial->setBaudRate(250000))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -199,7 +203,7 @@ bool QDmxSerialBackend::setFlowControl()
 {
     if(!_serial->setFlowControl(QSerialPort::NoFlowControl))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -216,7 +220,7 @@ bool QDmxSerialBackend::clearRts()
 {
     if(!_serial->setRequestToSend(false))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -232,7 +236,7 @@ bool QDmxSerialBackend::setBreak(bool on)
 {
     if(!_serial->setBreakEnabled(on))
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 
@@ -243,7 +247,7 @@ bool QDmxSerialBackend::write(const QByteArray& data)
 {
     if(_serial->write(data) != data.size())
     {
-        qWarning() << "[usbserial]" << _d->_name << _serial->errorString();
+        qCWarning(qdmxlibUsbSerialBackend) << _d->_name << _serial->errorString();
         return false;
     }
 

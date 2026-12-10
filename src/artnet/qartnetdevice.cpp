@@ -9,6 +9,7 @@
 #include <QRandomGenerator>
 #include <QMultiMap>
 #include <QDebug>
+#include <QLoggingCategory>
 #include <array>
 
 constexpr const int     artnet_universe_count   = 4;
@@ -16,6 +17,8 @@ constexpr const int     artnet_port             = 6454;
 constexpr const quint16 artnet_poll_opcode      = 0x2000;
 constexpr const quint16 artnet_pollreply_opcode = 0x2100;
 constexpr const quint16 artnet_dmx_opcode       = 0x5000;
+
+Q_LOGGING_CATEGORY(qdmxlibArtnetDeviceCategory, "qdmxlib.device.artnet");
 
 class QArtnetDevicePrivate : public QDmxGenericNetworkDevicePrivate
 {
@@ -264,20 +267,20 @@ bool QArtnetDevicePrivate::checkPacket(const QByteArray& data, quint16& code)
     /* An ArtNet header must be at least 12 bytes long */
     if (data.length() < 12)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received a packet too short.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received a packet too short.";
         return false;
     }
 
     /* Check "Art-Net" keyword presence */
     if (!data.startsWith("Art-Net"))
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an invalid packet.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an invalid packet.";
         return false;
     }
 
     if (data.at(7) != 0x00)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an invalid packet.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an invalid packet.";
         return false;
     }
 
@@ -295,7 +298,7 @@ bool QArtnetDevicePrivate::extractPollInfo(const QByteArray& data,
 
     if(data.size() < 108)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an invalid PollReply packet.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an invalid PollReply packet.";
         return false;
     }
 
@@ -346,7 +349,7 @@ bool QArtnetDevicePrivate::extractDmxData(const QByteArray& data, const QString&
 
     if(data.size() < 26)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an invalid ArtDmx packet.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an invalid ArtDmx packet.";
         return false;
     }
 
@@ -355,7 +358,7 @@ bool QArtnetDevicePrivate::extractDmxData(const QByteArray& data, const QString&
 
     if((recievedAddr & 0x7FF0) != addr)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an ArtDmx packet for the wrong address.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an ArtDmx packet for the wrong address.";
         return false;
     }
 
@@ -364,7 +367,7 @@ bool QArtnetDevicePrivate::extractDmxData(const QByteArray& data, const QString&
     quint8 seq = data[12];
     if(seq <= _inputSequence[port] && _inputSequence[port] != 0xFF)
     {
-        qWarning() << "[artnet]" << q_func()->name() << "received an ArtDmx packet with a bad sequence number.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << q_func()->name() << "received an ArtDmx packet with a bad sequence number.";
         return false;
     }
 
@@ -433,7 +436,7 @@ void QArtnetDevice::readDatagram()
                 {
                 case artnet_poll_opcode:
                 {
-                    qDebug() << "[artnet] Received a Poll from" << senderAddress.toString();
+                    qCDebug(qdmxlibArtnetDeviceCategory) << "Received a Poll from" << senderAddress.toString();
                     int delay = QRandomGenerator::system()->bounded(0, 1000);
                     QTimer::singleShot(delay, this, &QArtnetDevice::sendPollReply);
                     break;
@@ -451,13 +454,13 @@ void QArtnetDevice::readDatagram()
                 {
                     QString s, l;
                     if(d->extractPollInfo(rawData, s, l))
-                        qDebug() << "[artnet] Received a PollReply:" << s << l;
+                        qCDebug(qdmxlibArtnetDeviceCategory) << "Received a PollReply:" << s << l;
                     break;
                 }
 
                 default:
-                    qDebug() << "[artnet] Received an unsupported opcode:" << code;
-                    qDebug() << "[artnet]" << rawData;
+                    qCDebug(qdmxlibArtnetDeviceCategory) << "Received an unsupported opcode:" << code;
+                    qCDebug(qdmxlibArtnetDeviceCategory) << rawData;
                     break;
                 }
             }
@@ -467,7 +470,7 @@ void QArtnetDevice::readDatagram()
 
 void QArtnetDevice::socketError(QAbstractSocket::SocketError socketError)
 {
-    qWarning() << "[artnet] Socker error:" << socketError;
+    qCWarning(qdmxlibArtnetDeviceCategory) << "Socker error:" << socketError;
 }
 
 void QArtnetDevice::sendDmx()
@@ -491,7 +494,7 @@ void QArtnetDevice::sendPollReply()
     if(!isStarted())
         return;
 
-    qDebug() << "[artnet] Sending poll reply";
+    qCDebug(qdmxlibArtnetDeviceCategory) << "Sending poll reply";
     d->_socket->writeDatagram(d->artnetPollReply(), d->_broadcast, artnet_port);
 }
 
@@ -512,7 +515,7 @@ bool QArtnetDevice::startHook()
     Q_D(QArtnetDevice);
     if(d->_socket)
     {
-        qWarning() << "[artnet]" << name() << "already have a socket.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << name() << "already have a socket.";
         return false;
     }
 
@@ -533,7 +536,7 @@ bool QArtnetDevice::startHook()
     }
     else
     {
-        qWarning() << "[artnet] Unable to bind the socket for" << name();
+        qCWarning(qdmxlibArtnetDeviceCategory) << "Unable to bind the socket for" << name();
         return false;
     }
 }
@@ -543,7 +546,7 @@ bool QArtnetDevice::stopHook()
     Q_D(QArtnetDevice);
     if(!d->_socket)
     {
-        qWarning() << "[artnet]" << name() << "don't have any socket.";
+       qCWarning(qdmxlibArtnetDeviceCategory) << name() << "don't have any socket.";
         return false;
     }
 

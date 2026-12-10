@@ -2,6 +2,7 @@
 #define QDMXDRIVER_P_H
 
 #include <QJsonObject>
+#include <QLoggingCategory>
 #include "qdmxdriver.h"
 
 class QDmxDriverPrivate
@@ -10,6 +11,9 @@ class QDmxDriverPrivate
 
 public:
     QDmxDriverPrivate(QDmxManager* manager) : _manager(manager) {}
+    virtual ~QDmxDriverPrivate() = default;
+
+    virtual const QLoggingCategory& logCategory() const = 0;
 
     bool loadConfig();
     bool saveConfig();

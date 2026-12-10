@@ -2,12 +2,6 @@
 #include <qdmxlib/private/qdmxgenericnetworkdevice.h>
 #include <qdmxlib/private/qdmxgenericnetworkdriver_p.h>
 
-QDmxGenericNetworkDriver::QDmxGenericNetworkDriver(QDmxManager *parent) :
-    QDmxDriver(*new QDmxGenericNetworkDriverPrivate(parent), parent)
-{
-
-}
-
 QList<QDmxDevice*> QDmxGenericNetworkDriver::availableDevices() const
 {
     Q_D(const QDmxGenericNetworkDriver);
@@ -37,7 +31,7 @@ bool QDmxGenericNetworkDriver::unloadHook()
 {
     Q_D(QDmxGenericNetworkDriver);
 
-    for(auto i : d->_ifaces)
+    for(auto i : std::as_const(d->_ifaces))
         i->deleteLater();
     d->_ifaces.clear();
 

@@ -3,6 +3,10 @@
 #include <qdmxlib/private/qdmxusbglobal.h>
 #include <qdmxlib/private/qdmxusbbackend_p.h>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibVinceDeivce, "qdmxlib.device.usb.vince");
+
 QVinceUsbDmx::QVinceUsbDmx(QDmxUsbDevice* device) :
     QDmxUsbInterface(device)
 {
@@ -50,13 +54,13 @@ void QVinceUsbDmx::newDataCallback()
 
     if(!sendCommand(dmxusb_details::vince_cmd_update_dmx, dmx))
     {
-        qWarning() << "[vinceusbdmx] will not accept DMX data";
+        qCWarning(qdmxlibVinceDeivce) << "will not accept DMX data";
         return;
     }
 
     if(!checkRely())
     {
-        qWarning() << "[vinceusbdmx] doesn't respond properly";
+        qCWarning(qdmxlibVinceDeivce) << "doesn't respond properly";
         return;
     }
 
@@ -104,7 +108,7 @@ bool QVinceUsbDmx::checkRely()
 
         case 3:
         {
-            qWarning() << "[vinceusbdmx] Error" << byte << "in readed message";
+            qCWarning(qdmxlibVinceDeivce) << "Error" << byte << "in readed message";
             return false;
         }
 
@@ -125,7 +129,7 @@ bool QVinceUsbDmx::checkRely()
             byte = _backend->readByte(&ok);
             if(!ok)
             {
-                qWarning() << "[vinceusbdmx] No available byte to read (" << (length - i) << "missing bytes)";
+                qCWarning(qdmxlibVinceDeivce) << "No available byte to read (" << (length - i) << "missing bytes)";
                 return false;
             }
 
@@ -139,13 +143,13 @@ bool QVinceUsbDmx::checkRely()
 
     if(byte != dmxusb_details::vince_end_of_msg)
     {
-        qWarning() << "[vinceusbdmx] Incorrect end of message received:" << byte;
+        qCWarning(qdmxlibVinceDeivce) << "Incorrect end of message received:" << byte;
         return false;
     }
 
     if(data.size() > 0)
     {
-        qWarning() << "[vinceusbdmx] doesn't respond properly";
+        qCWarning(qdmxlibVinceDeivce) << "doesn't respond properly";
         return false;
     }
 

@@ -15,7 +15,6 @@ class Q_DECL_EXPORT QDmxGenericNetworkDriver : public QDmxDriver
     Q_DECLARE_PRIVATE(QDmxGenericNetworkDriver)
 
 public:
-    QDmxGenericNetworkDriver(QDmxManager* parent = nullptr);
     ~QDmxGenericNetworkDriver() override = default;
 
     QList<QDmxDevice*> availableDevices() const override;

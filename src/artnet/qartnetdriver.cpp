@@ -2,6 +2,8 @@
 #include <qdmxlib/private/qartnetdevice.h>
 #include <qdmxlib/private/qdmxgenericnetworkdriver_p.h>
 
+Q_LOGGING_CATEGORY(qdmxlibArtnetDriverCategory, "qdmxlib.driver.artnet");
+
 class QArtnetDriverPrivate : public QDmxGenericNetworkDriverPrivate
 {
     Q_DECLARE_PUBLIC(QArtnetDriver)
@@ -9,6 +11,8 @@ class QArtnetDriverPrivate : public QDmxGenericNetworkDriverPrivate
 public:
     QArtnetDriverPrivate(QDmxManager* manager) :
         QDmxGenericNetworkDriverPrivate(manager) {}
+
+    const QLoggingCategory& logCategory() const override { return qdmxlibArtnetDriverCategory(); }
 
     bool loadConfigHook(const QJsonObject& config) override;
     bool saveConfigHook(QJsonObject& config) override;

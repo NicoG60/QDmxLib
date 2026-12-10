@@ -5,6 +5,10 @@
 
 #include <QElapsedTimer>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibNanodmxDeivce, "qdmxlib.device.usb.nanodmx");
+
 QNanoDmx::QNanoDmx(QDmxUsbDevice* device) :
     QDmxUsbThread(device),
     QDmxUsbInterface(device)
@@ -84,7 +88,7 @@ void QNanoDmx::run()
 
             if(!_backend->write(data))
             {
-                qWarning() << "[nanodmx] Didn't accept the data";
+                qCWarning(qdmxlibNanodmxDeivce) << "Didn't accept the data";
                 _backend->purgeBuffers();
                 continue;
             }
@@ -103,25 +107,25 @@ bool QNanoDmx::initialSequence()
 {
     if(!_backend->write("C?"))
     {
-        qWarning() << "[nanodmx] Initialisation failed";
+        qCWarning(qdmxlibNanodmxDeivce) << "Initialisation failed";
         return false;
     }
 
     if(!checkReply())
     {
-        qWarning() << "[nanodmx] Initialisation failed";
+        qCWarning(qdmxlibNanodmxDeivce) << "Initialisation failed";
         return false;
     }
 
     if(!_backend->write("N511"))
     {
-        qWarning() << "[nanodmx] Initialisation failed";
+        qCWarning(qdmxlibNanodmxDeivce) << "Initialisation failed";
         return false;
     }
 
     if(!checkReply())
     {
-        qWarning() << "[nanodmx] Initialisation failed";
+        qCWarning(qdmxlibNanodmxDeivce) << "Initialisation failed";
         return false;
     }
 

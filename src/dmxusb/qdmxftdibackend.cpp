@@ -14,6 +14,9 @@
 
 #include <QDebug>
 #include <QThread>
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUsbFtdiBackend, "qdmxlib.device.usb.backend.ftdi");
 
 QDmxFTDIBackend::QDmxFTDIBackend(QDmxUsbDevicePrivate* device) :
     QDmxUsbBackend(device)
@@ -41,7 +44,7 @@ bool QDmxFTDIBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDriver*
     ret = ftdi_usb_find_all(context, &devList, 0, 0);
     if(ret < 0)
     {
-        qWarning() << "[ftdi] Unable to poll ftdi devices: " << ftdi_get_error_string(context);
+        qCWarning(qdmxlibUsbFtdiBackend) << "Unable to poll ftdi devices: " << ftdi_get_error_string(context);
         return false;
     }
 
@@ -57,7 +60,7 @@ bool QDmxFTDIBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDriver*
                                     serial, 128);
         if(ret < 0)
         {
-            qWarning() << "[ftdi] Failed to read device information: "
+            qCWarning(qdmxlibUsbFtdiBackend) << "Failed to read device information: "
                        << ftdi_get_error_string(context);
             continue;
         }
@@ -101,31 +104,31 @@ QByteArray QDmxFTDIBackend::readLabel(quint8 label, int& code)
 
     if(ftdi_usb_open_desc(_context, dmxusb_details::ftdi_vid, dmxusb_details::ftdi_pid, name, serial) < 0)
     {
-        qWarning() << "[ftdi] Cannot open device to read label";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot open device to read label";
         return {};
     }
 
     if(ftdi_usb_reset(_context) < 0)
     {
-        qWarning() << "[ftdi] Cannot reset device to read label";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot reset device to read label";
         return {};
     }
 
     if(ftdi_set_baudrate(_context, 250000) < 0)
     {
-        qWarning() << "[ftdi] Cannot set baud rate to read label";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot set baud rate to read label";
         return {};
     }
 
     if(ftdi_set_line_property(_context, BITS_8, STOP_BIT_2, NONE) < 0)
     {
-        qWarning() << "[ftdi] Cannot set line property to read label";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot set line property to read label";
         return {};
     }
 
     if(ftdi_setflowctrl(_context, SIO_DISABLE_FLOW_CTRL) < 0)
     {
-        qWarning() << "[ftdi] Cannot set flow control to read label";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot set flow control to read label";
         return {};
     }
 
@@ -138,7 +141,7 @@ QByteArray QDmxFTDIBackend::readLabel(quint8 label, int& code)
 
     if (ftdi_write_data(_context, (uchar*) request.data(), request.size()) < 0)
     {
-        qWarning() << "[ftdi] Cannot write data to device";
+        qCWarning(qdmxlibUsbFtdiBackend) << "Cannot write data to device";
         return {};
     }
 
@@ -149,7 +152,7 @@ QByteArray QDmxFTDIBackend::readLabel(quint8 label, int& code)
 
     if ((quint8)array[0] != dmxusb_details::enttec_pro_start_of_msg)
     {
-        qWarning() << "[ftdi] Reply message wrong start code: " << QString::number(array[0], 16);
+        qCWarning(qdmxlibUsbFtdiBackend) << "Reply message wrong start code: " << QString::number(array[0], 16);
         return {};
     }
 
@@ -179,17 +182,17 @@ bool QDmxFTDIBackend::open()
 
     if(ftdi_usb_open_desc(_context, _d->_vendorId, _d->_productId, name, serial) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
     if(ftdi_get_latency_timer(_context, &_latency))
     {
-        qWarning() << "[ftdi]" << _d->_serial << ftdi_get_error_string(_context) << "while querying latency";
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_serial << ftdi_get_error_string(_context) << "while querying latency";
         _latency = 16;
     }
 
-    qDebug() << "[ftdi]" << _d->_serial << "Default latency is" << _latency;
+    qCDebug(qdmxlibUsbFtdiBackend) << _d->_serial << "Default latency is" << _latency;
     return true;
 }
 
@@ -200,17 +203,17 @@ bool QDmxFTDIBackend::openPID(int pid)
 
     if(ftdi_usb_open(_context, dmxusb_details::ftdi_vid, pid) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
     if(ftdi_get_latency_timer(_context, &_latency))
     {
-        qWarning() << "[ftdi]" << _d->_serial << ftdi_get_error_string(_context) << "while querying latency";
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_serial << ftdi_get_error_string(_context) << "while querying latency";
         _latency = 16;
     }
 
-    qDebug() << "[ftdi]" << _d->_name << "Default latency is" << _latency;
+    qCDebug(qdmxlibUsbFtdiBackend) << _d->_name << "Default latency is" << _latency;
     return true;
 }
 
@@ -221,7 +224,7 @@ bool QDmxFTDIBackend::close()
 
     if(ftdi_usb_close(_context) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -237,7 +240,7 @@ bool QDmxFTDIBackend::reset()
 {
     if(ftdi_usb_reset(_context) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -248,7 +251,7 @@ bool QDmxFTDIBackend::setLineProperty()
 {
     if(ftdi_set_line_property(_context, BITS_8, STOP_BIT_2, NONE) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -259,7 +262,7 @@ bool QDmxFTDIBackend::setBaudRate()
 {
     if(ftdi_set_baudrate(_context, 250000) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -270,7 +273,7 @@ bool QDmxFTDIBackend::setFlowControl()
 {
     if(ftdi_setflowctrl(_context, SIO_DISABLE_FLOW_CTRL) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -287,11 +290,11 @@ bool QDmxFTDIBackend::setLowLatency(bool lowLatency)
 
     if(ftdi_set_latency_timer(_context, latency) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
-    qDebug() << "[ftdi]" << _d->_name << "Latency set to" << latency;
+    qCDebug(qdmxlibUsbFtdiBackend) << _d->_name << "Latency set to" << latency;
     return true;
 }
 
@@ -299,7 +302,7 @@ bool QDmxFTDIBackend::clearRts()
 {
     if(ftdi_setrts(_context, 0) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -310,7 +313,7 @@ bool QDmxFTDIBackend::purgeBuffers()
 {
     if(ftdi_tcioflush(_context) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -323,7 +326,7 @@ bool QDmxFTDIBackend::setBreak(bool on)
 
     if(ftdi_set_line_property2(_context, BITS_8, STOP_BIT_2, NONE, type) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 
@@ -334,7 +337,7 @@ bool QDmxFTDIBackend::write(const QByteArray& data)
 {
     if(ftdi_write_data(_context, (uchar*)data.data(), data.size()) < 0)
     {
-        qWarning() << "[ftdi]" << _d->_name << ftdi_get_error_string(_context);
+        qCWarning(qdmxlibUsbFtdiBackend) << _d->_name << ftdi_get_error_string(_context);
         return false;
     }
 

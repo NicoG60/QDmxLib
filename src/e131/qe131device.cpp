@@ -7,6 +7,10 @@
 #include <QDebug>
 #include <array>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibE313Device, "qdmxlib.device.e131");
+
 constexpr const int e131_universe_count = 4;
 constexpr const int e131_port           = 5568;
 
@@ -251,7 +255,7 @@ void QE131Device::readDatagram()
 
 void QE131Device::socketError(QAbstractSocket::SocketError socketError)
 {
-    qWarning() << "[e131] Socker error:" << socketError;
+    qCWarning(qdmxlibE313Device) << "Socker error:" << socketError;
 }
 
 bool QE131Device::startHook()
@@ -259,7 +263,7 @@ bool QE131Device::startHook()
     Q_D(QE131Device);
     if(d->_socket)
     {
-        qWarning() << "[e131]" << name() << "already have a socket.";
+        qCWarning(qdmxlibE313Device) << name() << "already have a socket.";
         return false;
     }
 
@@ -278,7 +282,7 @@ bool QE131Device::startHook()
             QHostAddress addr(0xECFF0000 + (i + 1));
             if(!d->_socket->joinMulticastGroup(addr, d->_interface))
             {
-                qWarning() << "[e131] Unable to join the multicast group" << addr;
+                qCWarning(qdmxlibE313Device) << "Unable to join the multicast group" << addr;
                 return false;
             }
         }
@@ -287,7 +291,7 @@ bool QE131Device::startHook()
     }
     else
     {
-        qWarning() << "[e131] Unable to bind the socket for" << name();
+        qCWarning(qdmxlibE313Device) << "Unable to bind the socket for" << name();
         return false;
     }
 }
@@ -297,7 +301,7 @@ bool QE131Device::stopHook()
     Q_D(QE131Device);
     if(!d->_socket)
     {
-        qWarning() << "[e131]" << name() << "don't have any socket.";
+        qCWarning(qdmxlibE313Device) << name() << "don't have any socket.";
         return false;
     }
 

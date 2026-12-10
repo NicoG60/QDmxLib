@@ -8,12 +8,16 @@
 #include <QJsonObject>
 #include <QDebug>
 
+Q_LOGGING_CATEGORY(qdmxlibUnknownDriverCategory, "qmdxlib.driver.unknown")
+Q_LOGGING_CATEGORY(qdmxlibDummyDriverCategory, "qmdxlib.driver.dummy")
+
 class QDmxDummyDriverPrivate : public QDmxDriverPrivate
 {
     Q_DECLARE_PUBLIC(QDmxDummyDriver)
 
 public:
     QDmxDummyDriverPrivate(QDmxManager* manager) : QDmxDriverPrivate(manager) {}
+    const QLoggingCategory& logCategory() const override { return qdmxlibDummyDriverCategory(); }
 
     QDmxDevice* _device = nullptr;
 };
@@ -22,7 +26,7 @@ bool QDmxDriverPrivate::loadConfig()
 {
     auto path = configPath();
 
-    qDebug() << QStringLiteral("[%1]").arg(q_func()->name()) << "loading configuration at:" << path;
+    qCDebug(logCategory) << "loading configuration at:" << path;
 
     QJsonObject config;
     if(QFile::exists(path))
@@ -30,7 +34,7 @@ bool QDmxDriverPrivate::loadConfig()
         QFile file(path);
         if(!file.open(QFile::ReadOnly | QFile::Text))
         {
-            qWarning() << QStringLiteral("[%1]").arg(q_func()->name()) << "Couldn't open config file" << path;
+            qCWarning(logCategory) << "Couldn't open config file" << path;
             return false;
         }
 
@@ -40,8 +44,8 @@ bool QDmxDriverPrivate::loadConfig()
 
         if(err.error != QJsonParseError::NoError)
         {
-            qWarning() << QStringLiteral("[%1]").arg(q_func()->name()) << "Error reading config file" << path;
-            qWarning() << err.errorString();
+            qCWarning(logCategory) << "Error reading config file" << path;
+            qCWarning(logCategory) << err.errorString();
             return false;
         }
 
@@ -55,7 +59,7 @@ bool QDmxDriverPrivate::loadConfig()
 bool QDmxDriverPrivate::saveConfig()
 {
     auto path = configPath();
-    qDebug() << QStringLiteral("[%1]").arg(q_func()->name()) << "saving configuration at:" << path;
+    qCDebug(logCategory) << "saving configuration at:" << path;
 
     QJsonObject config;
     config["enabled"] = _enabled;
@@ -68,7 +72,7 @@ bool QDmxDriverPrivate::saveConfig()
     QFile file(path);
     if(!file.open(QFile::WriteOnly | QFile::Text))
     {
-        qWarning() << QStringLiteral("[%1]").arg(q_func()->name()) << "Couldn't open config file" << path;
+        qCWarning(logCategory) << "Couldn't open config file" << path;
         return false;
     }
 
@@ -82,13 +86,6 @@ QString QDmxDriverPrivate::configPath() const
     Q_Q(const QDmxDriver);
     QDir configDir(_manager->configLocation());
     return configDir.absoluteFilePath(q->name() + ".json");
-}
-
-QDmxDriver::QDmxDriver(QDmxManager* parent) :
-    QObject(parent),
-    d_ptr(new QDmxDriverPrivate(parent))
-{
-    d_func()->q_ptr = this;
 }
 
 QDmxDriver::~QDmxDriver()
@@ -125,7 +122,7 @@ void QDmxDriver::setEnabled(bool en)
 {
     Q_D(QDmxDriver);
 
-    qDebug() << QStringLiteral("[%1]").arg(name()) << "has been set to be" << (en ? "enabled" : "disabled");
+    qCDebug(d->logCategory) << "has been set to be" << (en ? "enabled" : "disabled");
 
     if(en != d->_enabled)
     {
@@ -144,17 +141,17 @@ bool QDmxDriver::load()
 {
     Q_D(QDmxDriver);
 
-    qDebug() << QStringLiteral("[%1]").arg(name()) << "loading...";
+    qCDebug(d->logCategory) << "loading...";
 
     if(d->_loaded)
     {
-        qWarning() << QStringLiteral("[%1]").arg(name()) << "driver is already loaded.";
+        qCWarning(d->logCategory) << "driver is already loaded.";
         return true;
     }
 
     if(d->_manager->configEnabled() && !d->loadConfig())
     {
-        qWarning() << QStringLiteral("[%1]").arg(name()) << "driver failed to load from config.";
+        qCWarning(d->logCategory) << "driver failed to load from config.";
         return false;
     }
 
@@ -164,7 +161,7 @@ bool QDmxDriver::load()
             return false;
     }
     else
-        qWarning() << QStringLiteral("[%1]").arg(name()) << "driver is disabled.";
+        qCWarning(d->logCategory) << "driver is disabled.";
 
     d->_loaded = true;
     emit loadedChanged(true);
@@ -175,16 +172,16 @@ bool QDmxDriver::unload()
 {
     Q_D(QDmxDriver);
 
-    qDebug() << QStringLiteral("[%1]").arg(name()) << "unloading...";
+    qCDebug(d->logCategory) << "unloading...";
 
     if(!d->_loaded)
     {
-        qWarning() << QStringLiteral("[%1]").arg(name()) << "driver is not loaded.";
+        qCWarning(d->logCategory) << "driver is not loaded.";
         return true;
     }
 
     if(d->_manager->configEnabled() && !d->saveConfig())
-        qWarning() << QStringLiteral("[%1]").arg(name()) << "driver failed to save to config.";
+        qCWarning(d->logCategory) << "driver failed to save to config.";
 
     if(d->_enabled)
     {

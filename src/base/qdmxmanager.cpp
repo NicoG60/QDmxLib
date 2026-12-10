@@ -10,6 +10,8 @@
 #include <qdmxlib/private/qdmxusbdriver.h>
 #include <qdmxlib/private/quartdriver.h>
 
+Q_LOGGING_CATEGORY(qdmxlibCategory, "qdmxlib");
+
 class QDmxManagerPrivate
 {
     Q_DECLARE_PUBLIC(QDmxManager)
@@ -22,10 +24,10 @@ public:
 
     void createDrivers();
 
-    PatchIterator findPatchInfo(const Patch& patch, QDmxDevice* device, quint8 port);
-    QList<PatchIterator> findPatchInfo(const Patch& patch, QDmxDevice* device);
-    bool hasPatch(const Patch& patch, QDmxDevice* device, quint8 port);
-    bool hasPatch(const Patch& patch, QDmxDevice* device);
+    PatchIterator findPatchInfo(const Patch& patch, QDmxDevice* device, quint8 port) const;
+    QList<PatchIterator> findPatchInfo(const Patch& patch, QDmxDevice* device) const;
+    bool hasPatch(const Patch& patch, QDmxDevice* device, quint8 port) const;
+    bool hasPatch(const Patch& patch, QDmxDevice* device) const;
 
     void merge(QByteArray& dst, const QByteArray& src, QDmxManager::MergeType type);
 
@@ -61,7 +63,7 @@ void QDmxManagerPrivate::createDrivers()
 
 QDmxManagerPrivate::PatchIterator QDmxManagerPrivate::findPatchInfo(const Patch& patch,
                                                                     QDmxDevice* device,
-                                                                    quint8 port)
+                                                                    quint8 port) const
 {
     auto& rpatch = const_cast<Patch&>(patch);
     return std::find_if(rpatch.begin(), rpatch.end(),
@@ -69,7 +71,7 @@ QDmxManagerPrivate::PatchIterator QDmxManagerPrivate::findPatchInfo(const Patch&
 }
 
 QList<QDmxManagerPrivate::PatchIterator> QDmxManagerPrivate::findPatchInfo(const Patch& patch,
-                                                                           QDmxDevice* device)
+                                                                           QDmxDevice* device) const
 {
     auto& rpatch = const_cast<Patch&>(patch);
 
@@ -84,13 +86,13 @@ QList<QDmxManagerPrivate::PatchIterator> QDmxManagerPrivate::findPatchInfo(const
     return its;
 }
 
-bool QDmxManagerPrivate::hasPatch(const Patch& patch, QDmxDevice* device, quint8 port)
+bool QDmxManagerPrivate::hasPatch(const Patch& patch, QDmxDevice* device, quint8 port) const
 {
     auto& rpatch = const_cast<Patch&>(patch);
     return findPatchInfo(patch, device, port) != rpatch.end();
 }
 
-bool QDmxManagerPrivate::hasPatch(const Patch& patch, QDmxDevice* device)
+bool QDmxManagerPrivate::hasPatch(const Patch& patch, QDmxDevice* device) const
 {
     return !findPatchInfo(patch, device).isEmpty();
 }
@@ -163,7 +165,7 @@ QDmxManager* QDmxManager::instance()
         inst = new QDmxManager(QCoreApplication::instance());
 
     return inst;
-/*/    
+/*/
     static QDmxManager inst;
     return &inst;
 //*/
@@ -191,7 +193,7 @@ bool QDmxManager::teardown()
 {
     Q_D(QDmxManager);
 
-    qDebug() << "[qdmxlib] teardown.";
+    qCDebug(qdmxlibCategory) << "teardown.";
 
     bool success = true;
 
@@ -220,7 +222,7 @@ void QDmxManager::setConfigEnabled(bool en)
 
     if(d->_initialised)
     {
-        qWarning() << "[qdmxlib] Manager is already initialised. No effect.";
+        qCWarning(qdmxlibCategory) << "Manager is already initialised. No effect.";
         return;
     }
 
@@ -232,11 +234,11 @@ void QDmxManager::setConfigEnabled(bool en)
         {
             if(d->_configLocation.isEmpty())
             {
-                qWarning() << "[qdmxlib] No config location set, using the default \"./\"";
+                qCWarning(qdmxlibCategory) << "No config location set, using the default \"./\"";
                 d->_configLocation = "./";
             }
             else
-                qDebug() << "[qdmxlib] Config files enabled using location:" << d->_configLocation;
+                qCDebug(qdmxlibCategory) << "Config files enabled using location:" << d->_configLocation;
         }
     }
 }
@@ -251,12 +253,12 @@ void QDmxManager::setConfigLocation(const QString& configLocation)
     Q_D(QDmxManager);
     if(d->_initialised)
     {
-        qWarning() << "[qdmxlib] Manager is already initialised. No effect.";
+        qCWarning(qdmxlibCategory) << "Manager is already initialised. No effect.";
         return;
     }
 
     d->_configLocation = configLocation;
-    qDebug() << "[qdmxlib] Config file location changed to:" << configLocation;
+    qCDebug(qdmxlibCategory) << "Config file location changed to:" << configLocation;
 }
 
 QString QDmxManager::configLocation() const
@@ -303,7 +305,7 @@ bool QDmxManager::patch(const QString& driver, const QString& name, quint8 port,
     auto d = device(driver, name);
     if(!d)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -317,24 +319,24 @@ bool QDmxManager::patch(PortType portType, QDmxDevice* device, quint8 port, quin
     quint8 tmp;
     if(patchedUniverse(portType, device, port, tmp))
     {
-        qWarning() << "[qdmxlib]" << device->name() << "port" << port << "is already patched on universe" << tmp;
+        qCWarning(qdmxlibCategory) << device->name() << "port" << port << "is already patched on universe" << tmp;
         return false;
     }
 
     quint8 count = portType == Input ? device->inputCount() : device->outputCount();
     if(port >= count)
     {
-        qWarning() << "[qdmxlib] device" << device->name() << "does not have a" << portType << "with id" << port;
+        qCWarning(qdmxlibCategory) << "device" << device->name() << "does not have a" << portType << "with id" << port;
         return false;
     }
 
     if(!device->isStarted() && !device->start())
     {
-        qWarning() << "[qdmxlib] Unable to start device" << device->name();
+        qCWarning(qdmxlibCategory) << "Unable to start device" << device->name();
         return false;
     }
 
-    qDebug() << "[qdmxlib] Patching" << device->name() << (portType == Input ? "input" : "output") << "port" << port << "to universe" << universe;
+    qCDebug(qdmxlibCategory) << "Patching" << device->name() << (portType == Input ? "input" : "output") << "port" << port << "to universe" << universe;
 
     auto& patch = portType == Input ? d->_inputPatch : d->_outputPatch;
     auto& data = portType == Input ? d->_inputData : d->_outputData;
@@ -372,7 +374,7 @@ bool QDmxManager::patch(PortType portType, const QString& driver, const QString&
     auto d = device(driver, name);
     if(!d)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -383,27 +385,36 @@ void QDmxManager::setMergeType(quint8 universe, MergeType type)
 {
     Q_D(QDmxManager);
     if(d->_mergeType.contains(universe) && d->_mergeType[universe] != type)
-        qDebug() << "[qdmxlib] Changing merge of universe" << universe << "type from" << d->_mergeType[universe] << "to" << type;
+        qCDebug(qdmxlibCategory) << "Changing merge of universe" << universe << "type from" << d->_mergeType[universe] << "to" << type;
 
     d->_mergeType[universe] = type;
 }
 
-bool QDmxManager::isPatched(quint8 universe)
+QList<quint8> QDmxManager::patchUniversed(PortType portType) const
+{
+    Q_D(const QDmxManager);
+    if(portType == Input)
+        return d->_inputPatch.keys();
+    else
+        return d->_outputPatch.keys();
+}
+
+bool QDmxManager::isPatched(quint8 universe) const
 {
     return isPatched(Input, universe) || isPatched(Output, universe);
 }
 
-bool QDmxManager::isPatched(QDmxDevice* device, quint8 port)
+bool QDmxManager::isPatched(QDmxDevice* device, quint8 port) const
 {
     return isPatched(Input, device, port) || isPatched(Output, device, port);
 }
 
-bool QDmxManager::isPatched(QDmxDevice* device)
+bool QDmxManager::isPatched(QDmxDevice* device) const
 {
     return isPatched(Input, device) || isPatched(Output, device);
 }
 
-bool QDmxManager::isPatched(const QString& driver, const QString& name, quint8 port)
+bool QDmxManager::isPatched(const QString& driver, const QString& name, quint8 port) const
 {
     auto dev = device(driver, name);
     if(!dev)
@@ -412,7 +423,7 @@ bool QDmxManager::isPatched(const QString& driver, const QString& name, quint8 p
     return isPatched(dev, port);
 }
 
-bool QDmxManager::isPatched(const QString& driver, const QString& name)
+bool QDmxManager::isPatched(const QString& driver, const QString& name) const
 {
     auto dev = device(driver, name);
     if(!dev)
@@ -421,7 +432,7 @@ bool QDmxManager::isPatched(const QString& driver, const QString& name)
     return isPatched(dev);
 }
 
-bool QDmxManager::isPatched(const QString& driver)
+bool QDmxManager::isPatched(const QString& driver) const
 {
     auto dr = this->driver(driver);
     if(!dr)
@@ -430,34 +441,34 @@ bool QDmxManager::isPatched(const QString& driver)
     return isPatched(dr);
 }
 
-bool QDmxManager::isPatched(QDmxDriver* driver)
+bool QDmxManager::isPatched(QDmxDriver* driver) const
 {
     auto devs = driver->availableDevices();
     return std::any_of(devs.begin(), devs.end(), [this](auto* dev){ return isPatched(dev); });
 }
 
-bool QDmxManager::isPatched(PortType portType, quint8 universe)
+bool QDmxManager::isPatched(PortType portType, quint8 universe) const
 {
-    Q_D(QDmxManager);
+    Q_D(const QDmxManager);
     const auto& patch = portType == Input ? d->_inputPatch : d->_outputPatch;
     return patch.contains(universe);
 }
 
-bool QDmxManager::isPatched(PortType portType, QDmxDevice* device, quint8 port)
+bool QDmxManager::isPatched(PortType portType, QDmxDevice* device, quint8 port) const
 {
-    Q_D(QDmxManager);
+    Q_D(const QDmxManager);
     const auto& patch = portType == Input ? d->_inputPatch : d->_outputPatch;
     return d->hasPatch(patch, device, port);
 }
 
-bool QDmxManager::isPatched(PortType portType, QDmxDevice* device)
+bool QDmxManager::isPatched(PortType portType, QDmxDevice* device) const
 {
-    Q_D(QDmxManager);
+    Q_D(const QDmxManager);
     const auto& patch = portType == Input ? d->_inputPatch : d->_outputPatch;
     return d->hasPatch(patch, device);
 }
 
-bool QDmxManager::isPatched(PortType portType, const QString& driver, const QString& name, quint8 port)
+bool QDmxManager::isPatched(PortType portType, const QString& driver, const QString& name, quint8 port) const
 {
     auto dev = device(driver, name);
     if(!dev)
@@ -466,7 +477,7 @@ bool QDmxManager::isPatched(PortType portType, const QString& driver, const QStr
     return isPatched(portType, dev, port);
 }
 
-bool QDmxManager::isPatched(PortType portType, const QString& driver, const QString& name)
+bool QDmxManager::isPatched(PortType portType, const QString& driver, const QString& name) const
 {
     auto dev = device(driver, name);
     if(!dev)
@@ -475,7 +486,7 @@ bool QDmxManager::isPatched(PortType portType, const QString& driver, const QStr
     return isPatched(portType, dev);
 }
 
-bool QDmxManager::isPatched(PortType portType, const QString& driver)
+bool QDmxManager::isPatched(PortType portType, const QString& driver) const
 {
     auto dr = this->driver(driver);
     if(!dr)
@@ -484,15 +495,15 @@ bool QDmxManager::isPatched(PortType portType, const QString& driver)
     return isPatched(portType, dr);
 }
 
-bool QDmxManager::isPatched(PortType portType, QDmxDriver* driver)
+bool QDmxManager::isPatched(PortType portType, QDmxDriver* driver) const
 {
     auto devs = driver->availableDevices();
     return std::any_of(devs.begin(), devs.end(), [portType, this](auto* dev){ return isPatched(portType, dev); });
 }
 
-bool QDmxManager::patchedUniverse(PortType portType, QDmxDevice* device, quint8 port, quint8& universe)
+bool QDmxManager::patchedUniverse(PortType portType, QDmxDevice* device, quint8 port, quint8& universe) const
 {
-    Q_D(QDmxManager);
+    Q_D(const QDmxManager);
     const auto& patch = portType == Input ? d->_inputPatch : d->_outputPatch;
     auto it = d->findPatchInfo(patch, device, port);
     if(it == patch.end())
@@ -502,7 +513,7 @@ bool QDmxManager::patchedUniverse(PortType portType, QDmxDevice* device, quint8 
     return true;
 }
 
-bool QDmxManager::patchedUniverse(PortType portType, const QString& driver, const QString& name, quint8 port, quint8& universe)
+bool QDmxManager::patchedUniverse(PortType portType, const QString& driver, const QString& name, quint8 port, quint8& universe) const
 {
     auto dev = device(driver, name);
     if(!dev)
@@ -560,7 +571,7 @@ bool QDmxManager::unpatch(const QString& driver, const QString& name, quint8 por
     auto dev = device(driver, name);
     if(!dev)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -585,7 +596,7 @@ bool QDmxManager::unpatch(const QString& driver, const QString& name)
     auto dev = device(driver, name);
     if(!dev)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -610,7 +621,7 @@ bool QDmxManager::unpatch(const QString& driver)
     auto dr = this->driver(driver);
     if(!dr)
     {
-        qWarning() << "[qdmxlib] No such driver called" << driver;
+        qCWarning(qdmxlibCategory) << "No such driver called" << driver;
         return false;
     }
 
@@ -678,7 +689,7 @@ bool QDmxManager::unpatch(PortType portType, QDmxDevice* device, quint8 port)
     auto it = d->findPatchInfo(patch, device, port);
     if(it == patch.end())
     {
-        qWarning() << "[qdmxlib]" << portType << "Port" << port << "of device" << device->name() << "is not patched.";
+        qCWarning(qdmxlibCategory) << portType << "Port" << port << "of device" << device->name() << "is not patched.";
         return false;
     }
 
@@ -756,7 +767,7 @@ bool QDmxManager::unpatch(PortType portType, const QString& driver, const QStrin
     auto dev = device(driver, name);
     if(!dev)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -768,7 +779,7 @@ bool QDmxManager::unpatch(PortType portType, const QString& driver, const QStrin
     auto dev = device(driver, name);
     if(!dev)
     {
-        qWarning() << "[qdmxlib] No such device called" << name << "within driver" << driver;
+        qCWarning(qdmxlibCategory) << "No such device called" << name << "within driver" << driver;
         return false;
     }
 
@@ -780,7 +791,7 @@ bool QDmxManager::unpatch(PortType portType, const QString& driver)
     auto dr = this->driver(driver);
     if(!dr)
     {
-        qWarning() << "[qdmxlib] No such driver called" << driver;
+        qCWarning(qdmxlibCategory) << "No such driver called" << driver;
         return false;
     }
 
@@ -800,12 +811,12 @@ bool QDmxManager::unpatch(PortType portType, QDmxDriver* driver)
     return success;
 }
 
-QByteArray QDmxManager::readInputData(quint8 universe)
+QByteArray QDmxManager::readInputData(quint8 universe) const
 {
     return d_func()->_inputData.value(universe);
 }
 
-QByteArray QDmxManager::readOutputData(quint8 universe)
+QByteArray QDmxManager::readOutputData(quint8 universe) const
 {
     return d_func()->_outputData.value(universe);
 }
@@ -817,7 +828,7 @@ bool QDmxManager::writeData(quint8 universe, quint16 channel, quint8 data)
 
     if(!d->_outputData.contains(universe))
     {
-        qWarning() << "[qdmxlib] universe" << universe << "is not patched";
+        qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
         return false;
     }
 
@@ -836,7 +847,7 @@ bool QDmxManager::writeData(quint8 universe, quint16 channel, const QByteArray& 
 
     if(!d->_outputData.contains(universe))
     {
-        qWarning() << "[qdmxlib] universe" << universe << "is not patched";
+        qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
         return false;
     }
 

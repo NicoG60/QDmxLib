@@ -7,6 +7,10 @@
 #include <QElapsedTimer>
 #include <QDebug>
 
+#include <QLoggingCategory>
+
+Q_LOGGING_CATEGORY(qdmxlibUartDevice, "qdmxlib.device.uart");
+
 constexpr const int frameFreq = 30;
 constexpr const int frameMs = 1000/frameFreq;
 constexpr const int breakLength = 110;
@@ -51,49 +55,49 @@ void QUartThread::run()
 {
     if(!_port->open(QIODevice::ReadWrite))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to open port";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to open port";
         return;
     }
 
     if(!_port->clear())
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to clear buffers";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to clear buffers";
         return;
     }
 
     if(!_port->setRequestToSend(false))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to clear request to send";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to clear request to send";
         return;
     }
 
     if(!_port->setDataBits(QSerialPort::Data8))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to set word size";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to set word size";
         return;
     }
 
     if(!_port->setStopBits(QSerialPort::TwoStop))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to set stop bits";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to set stop bits";
         return;
     }
 
     if(!_port->setParity(QSerialPort::NoParity))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to set parity";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to set parity";
         return;
     }
 
     if(!_port->setFlowControl(QSerialPort::NoFlowControl))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to set flow control";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to set flow control";
         return;
     }
 
     if(!_port->setBaudRate(250000))
     {
-        qWarning() << "[uart]" << _info.portName() << "Unable to set baud rate";
+        qCWarning(qdmxlibUartDevice) << _info.portName() << "Unable to set baud rate";
         return;
     }
 
