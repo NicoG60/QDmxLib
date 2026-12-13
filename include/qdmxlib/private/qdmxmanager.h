@@ -131,6 +131,7 @@ public:
     QByteArray readInputData(quint8 universe) const;
     QByteArray readOutputData(quint8 universe) const;
 
+public slots:
     bool writeData(quint8 universe, quint16 channel, quint8 data);
     bool writeData(quint8 universe, quint16 channel, const QByteArray& data);
     bool writeData(quint8 universe, const QByteArray& data);
