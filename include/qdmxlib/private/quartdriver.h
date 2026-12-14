@@ -14,6 +14,7 @@ public:
     QUartDriver(QDmxManager* parent = nullptr);
 
     QString name() const override { return "uart"; }
+    QString displayName() const override { return "UART"; }
 
     QList<QDmxDevice*> availableDevices() const override;
 

@@ -17,6 +17,7 @@ public:
     ~QE131Driver() override = default;
 
     QString name() const override { return QStringLiteral("e131"); }
+    QString displayName() const override { return QStringLiteral("E131"); }
 
     QString sourceName() const;
     void setSourceName(const QString& n);

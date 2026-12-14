@@ -32,6 +32,7 @@ public:
     ~QArtnetDriver() override = default;
 
     QString name() const override { return QStringLiteral("artnet"); }
+    QString displayName() const override { return QStringLiteral("Art-Net"); }
 
     quint16 artnetAddress(const QString& iface) const;
 
