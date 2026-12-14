@@ -23,7 +23,6 @@ class Q_DECL_EXPORT QDmxUsbDevice : public QDmxDevice
     friend class QVinceUsbDmx;
 
     Q_PROPERTY(QDmxUsbDevice::Backend backend READ backend FINAL)
-    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(QString officialName READ officialName FINAL)
     Q_PROPERTY(QDmxUsbDevice::Type type READ type FINAL)
     Q_PROPERTY(QString serialNumber READ serialNumber FINAL)

@@ -14,7 +14,6 @@ class QDmxGenericNetworkDevice : public QDmxDevice
 
     Q_DECLARE_PRIVATE(QDmxGenericNetworkDevice);
 
-    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(QNetworkInterface interface READ interface FINAL)
     Q_PROPERTY(QNetworkAddressEntry entry READ entry FINAL)
     Q_PROPERTY(QHostAddress broadcast READ broadcast FINAL)

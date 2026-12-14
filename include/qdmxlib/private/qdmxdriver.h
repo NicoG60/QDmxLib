@@ -12,10 +12,10 @@ class Q_DECL_EXPORT QDmxDriver : public QObject
 
     Q_DECLARE_PRIVATE(QDmxDriver)
 
-    Q_PROPERTY(QString name READ name VIRTUAL)
+    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(bool enabled READ isEnabled WRITE setEnabled NOTIFY enabledChanged FINAL)
     Q_PROPERTY(bool loaded READ isLoaded WRITE setLoaded NOTIFY loadedChanged FINAL)
-    Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices NOTIFY availableDevicesChanged VIRTUAL)
+    Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices NOTIFY availableDevicesChanged FINAL)
 
 public:
     ~QDmxDriver() override;

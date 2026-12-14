@@ -13,8 +13,6 @@ class QUartDevice : public QDmxDevice
 
     Q_DECLARE_PRIVATE(QUartDevice)
 
-    Q_PROPERTY(QString name READ name FINAL)
-
 public:
     QUartDevice(const QSerialPortInfo& info, QUartDriver* parent = nullptr);
 

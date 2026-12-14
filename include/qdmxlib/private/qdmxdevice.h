@@ -15,7 +15,7 @@ class Q_DECL_EXPORT QDmxDevice : public QObject
     friend class QDmxDriver;
     friend class QDmxManager;
 
-    Q_PROPERTY(QString name READ name VIRTUAL)
+    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(QDmxDriver driver READ driver FINAL)
     Q_PROPERTY(bool started READ isStarted NOTIFY startedChanged FINAL)
     Q_PROPERTY(quint8 inputCount READ inputCount FINAL)

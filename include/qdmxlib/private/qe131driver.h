@@ -10,7 +10,6 @@ class Q_DECL_EXPORT QE131Driver : public QDmxGenericNetworkDriver
 
     Q_DECLARE_PRIVATE(QE131Driver);
 
-    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(QString sourceName READ sourceName WRITE setSourceName FINAL)
 
 public:

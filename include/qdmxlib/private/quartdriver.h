@@ -10,9 +10,6 @@ class QUartDriver : public QDmxDriver
 
     Q_DECLARE_PRIVATE(QUartDriver)
 
-    Q_PROPERTY(QString name READ name FINAL)
-    Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices FINAL)
-
 public:
     QUartDriver(QDmxManager* parent = nullptr);
 

@@ -23,7 +23,6 @@ public:
     };
     Q_ENUM(StyleCode)
 
-    Q_PROPERTY(QString name READ name FINAL)
     Q_PROPERTY(QString shortName READ shortName WRITE setShortName NOTIFY shortNameChanged FINAL)
     Q_PROPERTY(QString longName READ longName WRITE setLongName NOTIFY longNameChanged FINAL)
     Q_PROPERTY(StyleCode style READ style WRITE setStyle NOTIFY styleChanged FINAL)
