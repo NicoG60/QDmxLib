@@ -14,11 +14,11 @@ class QDmxGenericNetworkDevice : public QDmxDevice
 
     Q_DECLARE_PRIVATE(QDmxGenericNetworkDevice);
 
-    Q_PROPERTY(QNetworkInterface interface READ interface FINAL)
-    Q_PROPERTY(QNetworkAddressEntry entry READ entry FINAL)
-    Q_PROPERTY(QHostAddress broadcast READ broadcast FINAL)
-    Q_PROPERTY(QHostAddress address READ address FINAL)
-    Q_PROPERTY(QString macAddress READ macAddress FINAL)
+    Q_PROPERTY(QNetworkInterface interface READ interface FINAL CONSTANT)
+    Q_PROPERTY(QNetworkAddressEntry entry READ entry FINAL CONSTANT)
+    Q_PROPERTY(QHostAddress broadcast READ broadcast FINAL CONSTANT)
+    Q_PROPERTY(QHostAddress address READ address FINAL CONSTANT)
+    Q_PROPERTY(QString macAddress READ macAddress FINAL CONSTANT)
 
 public:
     explicit QDmxGenericNetworkDevice(const QNetworkInterface& interface,

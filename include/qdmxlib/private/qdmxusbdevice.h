@@ -22,14 +22,14 @@ class Q_DECL_EXPORT QDmxUsbDevice : public QDmxDevice
     friend class QNanoDmx;
     friend class QVinceUsbDmx;
 
-    Q_PROPERTY(QDmxUsbDevice::Backend backend READ backend FINAL)
-    Q_PROPERTY(QString officialName READ officialName FINAL)
-    Q_PROPERTY(QDmxUsbDevice::Type type READ type FINAL)
-    Q_PROPERTY(QString serialNumber READ serialNumber FINAL)
-    Q_PROPERTY(QString vendor READ vendor FINAL)
-    Q_PROPERTY(quint16 vendorId READ vendorId FINAL)
-    Q_PROPERTY(quint16 productId READ productId FINAL)
-    Q_PROPERTY(quint32 id READ id FINAL)
+    Q_PROPERTY(QDmxUsbDevice::Backend backend READ backend FINAL CONSTANT)
+    Q_PROPERTY(QString officialName READ officialName FINAL CONSTANT)
+    Q_PROPERTY(QDmxUsbDevice::Type type READ type FINAL CONSTANT)
+    Q_PROPERTY(QString serialNumber READ serialNumber FINAL CONSTANT)
+    Q_PROPERTY(QString vendor READ vendor FINAL CONSTANT)
+    Q_PROPERTY(quint16 vendorId READ vendorId FINAL CONSTANT)
+    Q_PROPERTY(quint16 productId READ productId FINAL CONSTANT)
+    Q_PROPERTY(quint32 id READ id FINAL CONSTANT)
 
 public:
     enum Type

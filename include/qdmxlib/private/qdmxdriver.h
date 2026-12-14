@@ -12,8 +12,8 @@ class Q_DECL_EXPORT QDmxDriver : public QObject
 
     Q_DECLARE_PRIVATE(QDmxDriver)
 
-    Q_PROPERTY(QString name READ name FINAL)
-    Q_PROPERTY(QString displayName READ displayName FINAL)
+    Q_PROPERTY(QString name READ name FINAL CONSTANT)
+    Q_PROPERTY(QString displayName READ displayName FINAL CONSTANT)
     Q_PROPERTY(bool enabled READ isEnabled WRITE setEnabled NOTIFY enabledChanged FINAL)
     Q_PROPERTY(bool loaded READ isLoaded WRITE setLoaded NOTIFY loadedChanged FINAL)
     Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices NOTIFY availableDevicesChanged FINAL)
