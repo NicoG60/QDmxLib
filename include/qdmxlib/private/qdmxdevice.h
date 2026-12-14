@@ -17,7 +17,7 @@ class Q_DECL_EXPORT QDmxDevice : public QObject
 
     Q_PROPERTY(QString name READ name FINAL CONSTANT)
     Q_PROPERTY(QString displayName READ displayName FINAL CONSTANT)
-    Q_PROPERTY(QDmxDriver driver READ driver FINAL CONSTANT)
+    Q_PROPERTY(QDmxDriver* driver READ driver FINAL CONSTANT)
     Q_PROPERTY(bool started READ isStarted NOTIFY startedChanged FINAL)
     Q_PROPERTY(quint8 inputCount READ inputCount FINAL CONSTANT)
     Q_PROPERTY(quint8 outputCount READ outputCount FINAL CONSTANT)
