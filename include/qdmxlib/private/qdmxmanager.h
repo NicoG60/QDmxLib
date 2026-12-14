@@ -9,6 +9,20 @@
 #include "qdmxdriver.h"
 #include "qdmxdevice.h"
 
+struct QDmxPatchInfo
+{
+    Q_GADGET
+
+public:
+    quint8 universe;
+    QDmxDevice* device;
+    quint8 port;
+
+    Q_PROPERTY(quint8 universe MEMBER universe)
+    Q_PROPERTY(QDmxDevice* device MEMBER device)
+    Q_PROPERTY(quint8 port MEMBER port)
+};
+
 class QDmxManagerPrivate;
 class QDMXLIB_EXPORT QDmxManager : public QObject
 {
@@ -31,13 +45,6 @@ public:
         Output
     };
     Q_ENUM(PortType)
-
-    struct PatchInfo
-    {
-        quint8 universe;
-        QDmxDevice* device;
-        quint8 port;
-    };
 
 protected:
     QDmxManager(QObject* parent = nullptr);
@@ -123,8 +130,8 @@ public:
     Q_INVOKABLE bool unpatch(PortType portType, const QString& driver);
     Q_INVOKABLE bool unpatch(PortType portType, QDmxDriver* driver);
 
-    Q_INVOKABLE QList<PatchInfo> patchInfo(PortType portType) const;
-    Q_INVOKABLE QList<PatchInfo> patchInfo(PortType portType, quint8 universe) const;
+    Q_INVOKABLE QList<QDmxPatchInfo> patchInfo(PortType portType) const;
+    Q_INVOKABLE QList<QDmxPatchInfo> patchInfo(PortType portType, quint8 universe) const;
 
     Q_INVOKABLE QByteArray readInputData(quint8 universe) const;
     Q_INVOKABLE QByteArray readOutputData(quint8 universe) const;

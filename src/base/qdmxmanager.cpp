@@ -16,7 +16,7 @@ class QDmxManagerPrivate
 {
     Q_DECLARE_PUBLIC(QDmxManager)
 
-    using Patch = QMultiMap<quint8, QDmxManager::PatchInfo>;
+    using Patch = QMultiMap<quint8, QDmxPatchInfo>;
     using PatchIterator = Patch::iterator;
 
 public:
@@ -353,7 +353,7 @@ bool QDmxManager::patch(PortType portType, QDmxDevice* device, quint8 port, quin
     if(!patch.contains(universe))
         data.insert(universe, QByteArray(512, 0x00));
 
-    PatchInfo info;
+    QDmxPatchInfo info;
     info.device = device;
     info.port = port;
     info.universe = universe;
@@ -803,7 +803,7 @@ bool QDmxManager::unpatch(PortType portType, QDmxDriver* driver)
     return success;
 }
 
-QList<QDmxManager::PatchInfo> QDmxManager::patchInfo(PortType portType) const
+QList<QDmxPatchInfo> QDmxManager::patchInfo(PortType portType) const
 {
     Q_D(const QDmxManager);
     if(portType == Input)
@@ -812,7 +812,7 @@ QList<QDmxManager::PatchInfo> QDmxManager::patchInfo(PortType portType) const
         return d->_outputPatch.values();
 }
 
-QList<QDmxManager::PatchInfo> QDmxManager::patchInfo(PortType portType, quint8 universe) const
+QList<QDmxPatchInfo> QDmxManager::patchInfo(PortType portType, quint8 universe) const
 {
     Q_D(const QDmxManager);
     if(portType == Input)
