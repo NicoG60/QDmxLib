@@ -847,7 +847,7 @@ bool QDmxManager::writeData(quint8 universe, quint16 channel, quint8 data)
 
     if(!d->_outputData.contains(universe))
     {
-        qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
+        // qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
         return false;
     }
 
@@ -866,7 +866,7 @@ bool QDmxManager::writeData(quint8 universe, quint16 channel, const QByteArray& 
 
     if(!d->_outputData.contains(universe))
     {
-        qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
+        // qCWarning(qdmxlibCategory) << "universe" << universe << "is not patched";
         return false;
     }
 
