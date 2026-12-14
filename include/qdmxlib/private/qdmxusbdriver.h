@@ -10,6 +10,9 @@ class Q_DECL_EXPORT QDmxUsbDriver : public QDmxDriver
 
     Q_DECLARE_PRIVATE(QDmxUsbDriver)
 
+    Q_PROPERTY(QString name READ name FINAL)
+    Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices FINAL)
+
 public:
     QDmxUsbDriver(QDmxManager* parent = nullptr);
     ~QDmxUsbDriver() override = default;

@@ -12,6 +12,11 @@ class Q_DECL_EXPORT QDmxDriver : public QObject
 
     Q_DECLARE_PRIVATE(QDmxDriver)
 
+    Q_PROPERTY(QString name READ name VIRTUAL)
+    Q_PROPERTY(bool enabled READ isEnabled WRITE setEnabled NOTIFY enabledChanged FINAL)
+    Q_PROPERTY(bool loaded READ isLoaded WRITE setLoaded NOTIFY loadedChanged FINAL)
+    Q_PROPERTY(QList<QDmxDevice*> availableDevices READ availableDevices NOTIFY availableDevicesChanged VIRTUAL)
+
 public:
     ~QDmxDriver() override;
 
@@ -28,12 +33,13 @@ public:
 
 public slots:
     void setEnabled(bool en);
+    void setLoaded(bool loaded);
     bool load();
     bool unload();
 
 signals:
     void availableDevicesChanged();
-    void enableChanged(bool en);
+    void enabledChanged(bool en);
     void loadedChanged(bool st);
 
 protected:

@@ -136,7 +136,19 @@ void QDmxDriver::setEnabled(bool en)
                 disabledHook();
         }
 
-        emit enableChanged(en);
+        emit enabledChanged(en);
+    }
+}
+
+void QDmxDriver::setLoaded(bool loaded)
+{
+    Q_D(QDmxDriver);
+    if(loaded != d->_loaded)
+    {
+        if(loaded)
+            load();
+        else
+            unload();
     }
 }
 

@@ -133,8 +133,12 @@ QString QArtnetDriver::shortName() const
 void QArtnetDriver::setShortName(const QString& n)
 {
     Q_D(QArtnetDriver);
-    d->_shortName = n;
-    d->sendPollReply();
+    if(n != d->_shortName)
+    {
+        d->_shortName = n;
+        d->sendPollReply();
+        emit shortNameChanged();
+    }
 }
 
 QString QArtnetDriver::longName() const
@@ -145,8 +149,12 @@ QString QArtnetDriver::longName() const
 void QArtnetDriver::setLongName(const QString& n)
 {
     Q_D(QArtnetDriver);
-    d->_longName = n;
-    d->sendPollReply();
+    if(n != d->_longName)
+    {
+        d->_longName = n;
+        d->sendPollReply();
+        emit longNameChanged();
+    }
 }
 
 QArtnetDriver::StyleCode QArtnetDriver::style() const
@@ -157,8 +165,12 @@ QArtnetDriver::StyleCode QArtnetDriver::style() const
 void QArtnetDriver::setStyle(StyleCode c)
 {
     Q_D(QArtnetDriver);
-    d->_style = c;
-    d->sendPollReply();
+    if(c != d->_style)
+    {
+        d->_style = c;
+        d->sendPollReply();
+        emit styleChanged();
+    }
 }
 
 QDmxGenericNetworkDevice* QArtnetDriver::createDevice(const QNetworkInterface& iface,

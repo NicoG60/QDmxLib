@@ -23,6 +23,11 @@ public:
     };
     Q_ENUM(StyleCode)
 
+    Q_PROPERTY(QString name READ name FINAL)
+    Q_PROPERTY(QString shortName READ shortName WRITE setShortName NOTIFY shortNameChanged FINAL)
+    Q_PROPERTY(QString longName READ longName WRITE setLongName NOTIFY longNameChanged FINAL)
+    Q_PROPERTY(StyleCode style READ style WRITE setStyle NOTIFY styleChanged FINAL)
+
 public:
     QArtnetDriver(QDmxManager* parent = nullptr);
     ~QArtnetDriver() override = default;
@@ -39,6 +44,11 @@ public:
 
     StyleCode style() const;
     void setStyle(StyleCode c);
+
+signals:
+    void shortNameChanged();
+    void longNameChanged();
+    void styleChanged();
 
 protected:
     QDmxGenericNetworkDevice* createDevice(const QNetworkInterface& iface,

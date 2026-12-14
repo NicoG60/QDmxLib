@@ -174,6 +174,11 @@ quint16 QDmxUsbDevice::productId() const
     return d_func()->_productId;
 }
 
+quint32 QDmxUsbDevice::id() const
+{
+    return d_func()->_id;
+}
+
 QDmxUsbBackend* QDmxUsbDevice::privateBackend() const
 {
     return d_func()->_backend.get();
