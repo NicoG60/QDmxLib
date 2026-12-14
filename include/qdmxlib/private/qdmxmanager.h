@@ -47,18 +47,18 @@ public:
 
     static QDmxManager* instance();
 
-    bool init();
-    bool isInitialised() const;
-    bool teardown();
+    Q_INVOKABLE bool init();
+    Q_INVOKABLE bool isInitialised() const;
+    Q_INVOKABLE bool teardown();
 
-    void setConfigEnabled(bool en);
-    bool configEnabled() const;
+    Q_INVOKABLE void setConfigEnabled(bool en);
+    Q_INVOKABLE bool configEnabled() const;
 
-    void setConfigLocation(const QString& configLocation);
-    QString configLocation() const;
+    Q_INVOKABLE void setConfigLocation(const QString& configLocation);
+    Q_INVOKABLE QString configLocation() const;
 
-    QList<QDmxDriver*> availableDrivers() const;
-    QList<QDmxDevice*> availableDevices() const;
+    Q_INVOKABLE QList<QDmxDriver*> availableDrivers() const;
+    Q_INVOKABLE QList<QDmxDevice*> availableDevices() const;
 
     template<class T = QDmxDriver>
     T* driver(const QString& name) const
@@ -80,56 +80,54 @@ public:
                   : nullptr;
     }
 
-    bool patch(QDmxDevice* device, quint8 port, quint8 universe, MergeType type = LTP);
-    bool patch(const QString& driver, const QString& name, quint8 port, quint8 universe, MergeType type = LTP);
+    Q_INVOKABLE bool patch(QDmxDevice* device, quint8 port, quint8 universe, MergeType type = LTP);
+    Q_INVOKABLE bool patch(const QString& driver, const QString& name, quint8 port, quint8 universe, MergeType type = LTP);
 
-    bool patch(PortType portType, QDmxDevice* device, quint8 port, quint8 universe, MergeType type = LTP);
-    bool patch(PortType portType, const QString& driver, const QString& name, quint8 port, quint8 universe, MergeType type = LTP);
+    Q_INVOKABLE bool patch(PortType portType, QDmxDevice* device, quint8 port, quint8 universe, MergeType type = LTP);
+    Q_INVOKABLE bool patch(PortType portType, const QString& driver, const QString& name, quint8 port, quint8 universe, MergeType type = LTP);
 
-    void setMergeType(quint8 universe, MergeType type);
+    Q_INVOKABLE void setMergeType(quint8 universe, MergeType type);
 
-    QList<quint8> patchUniversed(PortType portType) const;
+    Q_INVOKABLE bool isPatched(quint8 universe) const;
+    Q_INVOKABLE bool isPatched(QDmxDevice* device, quint8 port) const;
+    Q_INVOKABLE bool isPatched(QDmxDevice* device) const;
+    Q_INVOKABLE bool isPatched(const QString& driver, const QString& name, quint8 port) const;
+    Q_INVOKABLE bool isPatched(const QString& driver, const QString& name) const;
+    Q_INVOKABLE bool isPatched(const QString& driver) const;
+    Q_INVOKABLE bool isPatched(QDmxDriver* driver) const;
 
-    bool isPatched(quint8 universe) const;
-    bool isPatched(QDmxDevice* device, quint8 port) const;
-    bool isPatched(QDmxDevice* device) const;
-    bool isPatched(const QString& driver, const QString& name, quint8 port) const;
-    bool isPatched(const QString& driver, const QString& name) const;
-    bool isPatched(const QString& driver) const;
-    bool isPatched(QDmxDriver* driver) const;
+    Q_INVOKABLE bool isPatched(PortType portType, quint8 universe) const;
+    Q_INVOKABLE bool isPatched(PortType portType, QDmxDevice* device, quint8 port) const;
+    Q_INVOKABLE bool isPatched(PortType portType, QDmxDevice* device) const;
+    Q_INVOKABLE bool isPatched(PortType portType, const QString& driver, const QString& name, quint8 port) const;
+    Q_INVOKABLE bool isPatched(PortType portType, const QString& driver, const QString& name) const;
+    Q_INVOKABLE bool isPatched(PortType portType, const QString& driver) const;
+    Q_INVOKABLE bool isPatched(PortType portType, QDmxDriver* driver) const;
 
-    bool isPatched(PortType portType, quint8 universe) const;
-    bool isPatched(PortType portType, QDmxDevice* device, quint8 port) const;
-    bool isPatched(PortType portType, QDmxDevice* device) const;
-    bool isPatched(PortType portType, const QString& driver, const QString& name, quint8 port) const;
-    bool isPatched(PortType portType, const QString& driver, const QString& name) const;
-    bool isPatched(PortType portType, const QString& driver) const;
-    bool isPatched(PortType portType, QDmxDriver* driver) const;
+    Q_INVOKABLE bool patchedUniverse(PortType portType, QDmxDevice* device, quint8 port, quint8& universe) const;
+    Q_INVOKABLE bool patchedUniverse(PortType portType, const QString& driver, const QString& name, quint8 port, quint8& universe) const;
 
-    bool patchedUniverse(PortType portType, QDmxDevice* device, quint8 port, quint8& universe) const;
-    bool patchedUniverse(PortType portType, const QString& driver, const QString& name, quint8 port, quint8& universe) const;
+    Q_INVOKABLE bool unpatch(quint8 universe);
+    Q_INVOKABLE bool unpatch(QDmxDevice* device, quint8 port);
+    Q_INVOKABLE bool unpatch(QDmxDevice* device);
+    Q_INVOKABLE bool unpatch(const QString& driver, const QString& name, quint8 port);
+    Q_INVOKABLE bool unpatch(const QString& driver, const QString& name);
+    Q_INVOKABLE bool unpatch(const QString& driver);
+    Q_INVOKABLE bool unpatch(QDmxDriver* driver);
 
-    bool unpatch(quint8 universe);
-    bool unpatch(QDmxDevice* device, quint8 port);
-    bool unpatch(QDmxDevice* device);
-    bool unpatch(const QString& driver, const QString& name, quint8 port);
-    bool unpatch(const QString& driver, const QString& name);
-    bool unpatch(const QString& driver);
-    bool unpatch(QDmxDriver* driver);
+    Q_INVOKABLE bool unpatch(PortType portType, quint8 universe);
+    Q_INVOKABLE bool unpatch(PortType portType, QDmxDevice* device, quint8 port);
+    Q_INVOKABLE bool unpatch(PortType portType, QDmxDevice* device);
+    Q_INVOKABLE bool unpatch(PortType portType, const QString& driver, const QString& name, quint8 port);
+    Q_INVOKABLE bool unpatch(PortType portType, const QString& driver, const QString& name);
+    Q_INVOKABLE bool unpatch(PortType portType, const QString& driver);
+    Q_INVOKABLE bool unpatch(PortType portType, QDmxDriver* driver);
 
-    bool unpatch(PortType portType, quint8 universe);
-    bool unpatch(PortType portType, QDmxDevice* device, quint8 port);
-    bool unpatch(PortType portType, QDmxDevice* device);
-    bool unpatch(PortType portType, const QString& driver, const QString& name, quint8 port);
-    bool unpatch(PortType portType, const QString& driver, const QString& name);
-    bool unpatch(PortType portType, const QString& driver);
-    bool unpatch(PortType portType, QDmxDriver* driver);
+    Q_INVOKABLE QList<PatchInfo> patchInfo(PortType portType) const;
+    Q_INVOKABLE QList<PatchInfo> patchInfo(PortType portType, quint8 universe) const;
 
-    QList<PatchInfo> patchInfo(PortType portType) const;
-    QList<PatchInfo> patchInfo(PortType portType, quint8 universe) const;
-
-    QByteArray readInputData(quint8 universe) const;
-    QByteArray readOutputData(quint8 universe) const;
+    Q_INVOKABLE QByteArray readInputData(quint8 universe) const;
+    Q_INVOKABLE QByteArray readOutputData(quint8 universe) const;
 
 public slots:
     bool writeData(quint8 universe, quint16 channel, quint8 data);

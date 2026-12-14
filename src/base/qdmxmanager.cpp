@@ -391,15 +391,6 @@ void QDmxManager::setMergeType(quint8 universe, MergeType type)
     d->_mergeType[universe] = type;
 }
 
-QList<quint8> QDmxManager::patchUniversed(PortType portType) const
-{
-    Q_D(const QDmxManager);
-    if(portType == Input)
-        return d->_inputPatch.keys();
-    else
-        return d->_outputPatch.keys();
-}
-
 bool QDmxManager::isPatched(quint8 universe) const
 {
     return isPatched(Input, universe) || isPatched(Output, universe);
