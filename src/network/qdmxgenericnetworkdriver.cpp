@@ -24,6 +24,8 @@ bool QDmxGenericNetworkDriver::enabledHook()
         }
     }
 
+    emit availableDevicesChanged();
+
     return QDmxDriver::enabledHook();
 }
 
@@ -34,6 +36,8 @@ bool QDmxGenericNetworkDriver::disabledHook()
     for(auto i : std::as_const(d->_ifaces))
         i->deleteLater();
     d->_ifaces.clear();
+
+    emit availableDevicesChanged();
 
     return QDmxDriver::disabledHook();
 }

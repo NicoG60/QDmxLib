@@ -15,7 +15,6 @@
 #include <qdmxlib/private/qdmxftd2xxbackend_p.h>
 #endif
 
-
 #ifdef QDMXLIB_HAS_QTSERIAL
 #include <qdmxlib/private/qdmxserialbackend_p.h>
 #endif
@@ -52,8 +51,8 @@ QDmxUsbDriver::QDmxUsbDriver(QDmxManager* parent) :
     d->_pollTimer->setInterval(2000);
     d->_pollTimer->setTimerType(Qt::VeryCoarseTimer);
 
-    connect(d->_pollTimer, SIGNAL(timeout()),
-            this, SLOT(pollDevices()));
+    connect(d->_pollTimer, &QTimer::timeout,
+            this, &QDmxUsbDriver::pollDevices);
 }
 
 QList<QDmxDevice*> QDmxUsbDriver::availableDevices() const
@@ -62,7 +61,7 @@ QList<QDmxDevice*> QDmxUsbDriver::availableDevices() const
     return d->convert(d->_devices);
 }
 
-void QDmxUsbDriver::pollDevices(bool preventEmit)
+void QDmxUsbDriver::pollDevices()
 {
     Q_D(QDmxUsbDriver);
 
@@ -80,7 +79,7 @@ void QDmxUsbDriver::pollDevices(bool preventEmit)
     shouldEmit |= QDmxSerialBackend::pollDevices(d->_devices, this);
 #endif
 
-    if(shouldEmit && !preventEmit)
+    if(shouldEmit)
         emit availableDevicesChanged();
 }
 
@@ -91,7 +90,7 @@ QDmxUsbDriver::QDmxUsbDriver(QDmxUsbDriverPrivate& d, QDmxManager* parent) :
 
 bool QDmxUsbDriver::enabledHook()
 {
-    pollDevices(true);
+    pollDevices();
 
     d_func()->_pollTimer->start();
 
@@ -107,6 +106,8 @@ bool QDmxUsbDriver::disabledHook()
     for(auto dev : std::as_const(d->_devices))
         delete dev;
     d->_devices.clear();
+
+    emit availableDevicesChanged();
 
     return true;
 }

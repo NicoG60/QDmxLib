@@ -43,6 +43,8 @@ bool QUartDriver::enabledHook()
         d->_devices << new QUartDevice(info, this);
     }
 
+    emit availableDevicesChanged();
+
     return QDmxDriver::enabledHook();
 }
 
@@ -53,6 +55,8 @@ bool QUartDriver::disabledHook()
     for(auto dev : std::as_const(d->_devices))
         dev->deleteLater();
     d->_devices.clear();
+
+    emit availableDevicesChanged();
 
     return true;
 }

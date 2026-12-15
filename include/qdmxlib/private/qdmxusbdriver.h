@@ -19,7 +19,7 @@ public:
     QList<QDmxDevice*> availableDevices() const override;
 
 protected slots:
-    void pollDevices(bool preventEmit = false);
+    void pollDevices();
 
 protected:
     QDmxUsbDriver(QDmxUsbDriverPrivate& d, QDmxManager* parent);
