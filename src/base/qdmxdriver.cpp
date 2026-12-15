@@ -182,6 +182,7 @@ QList<QDmxDevice*> QDmxDummyDriver::availableDevices() const
 bool QDmxDummyDriver::enabledHook()
 {
     d_func()->_device = new QDmxDummyDevice(this);
+    emit availableDevicesChanged();
     return QDmxDriver::enabledHook();
 }
 
@@ -189,5 +190,6 @@ bool QDmxDummyDriver::disabledHook()
 {
     d_func()->_device->deleteLater();
     d_func()->_device = nullptr;
+    emit availableDevicesChanged();
     return QDmxDriver::disabledHook();
 }
