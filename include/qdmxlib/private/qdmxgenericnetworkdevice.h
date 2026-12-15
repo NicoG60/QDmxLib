@@ -18,6 +18,7 @@ class QDmxGenericNetworkDevice : public QDmxDevice
     Q_PROPERTY(QNetworkAddressEntry entry READ entry FINAL CONSTANT)
     Q_PROPERTY(QHostAddress broadcast READ broadcast FINAL CONSTANT)
     Q_PROPERTY(QHostAddress address READ address FINAL CONSTANT)
+    Q_PROPERTY(QString addressString READ addressString FINAL CONSTANT)
     Q_PROPERTY(QString macAddress READ macAddress FINAL CONSTANT)
 
 public:
@@ -31,6 +32,7 @@ public:
     QNetworkAddressEntry entry() const;
     QHostAddress broadcast() const;
     QHostAddress address() const;
+    QString addressString() const;
     QString macAddress() const;
 
 protected:

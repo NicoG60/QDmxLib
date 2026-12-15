@@ -54,6 +54,11 @@ QHostAddress QDmxGenericNetworkDevice::address() const
     return d_func()->_address;
 }
 
+QString QDmxGenericNetworkDevice::addressString() const
+{
+    return d_func()->_address.toString();
+}
+
 QString QDmxGenericNetworkDevice::macAddress() const
 {
     return d_func()->_mac;
