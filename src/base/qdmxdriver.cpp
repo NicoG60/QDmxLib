@@ -43,11 +43,11 @@ bool QDmxDriver::isLoaded() const
     return d->_loaded;
 }
 
-QVariantMap QDmxDriver::dumpCongig() const
+QVariantMap QDmxDriver::dumpConfig() const
 {
     QVariantMap devs;
     for(auto d : availableDevices())
-        devs.insert(d->name(), d->dumpCongig());
+        devs.insert(d->name(), d->dumpConfig());
 
     return {
         { "enabled", d_func()->_enabled },

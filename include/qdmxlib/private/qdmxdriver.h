@@ -31,7 +31,7 @@ public:
     bool isEnabled() const;
     bool isLoaded() const;
 
-    Q_INVOKABLE virtual QVariantMap dumpCongig() const;
+    Q_INVOKABLE virtual QVariantMap dumpConfig() const;
     Q_INVOKABLE virtual bool loadConfig(const QVariantMap& data);
 
     virtual QList<QDmxDevice*> availableDevices() const = 0;

@@ -26,9 +26,9 @@ QE131Driver::QE131Driver(QDmxManager* parent) :
 
 }
 
-QVariantMap QE131Driver::dumpCongig() const
+QVariantMap QE131Driver::dumpConfig() const
 {
-    auto data = QDmxGenericNetworkDriver::dumpCongig();
+    auto data = QDmxGenericNetworkDriver::dumpConfig();
     data["source_name"] = d_func()->_sourceName;
     return data;
 }

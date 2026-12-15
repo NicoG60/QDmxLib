@@ -35,7 +35,7 @@ public:
 
     bool isStarted() const;
 
-    Q_INVOKABLE virtual QVariantMap dumpCongig();
+    Q_INVOKABLE virtual QVariantMap dumpConfig();
     Q_INVOKABLE virtual bool loadConfig(const QVariantMap& data);
 
     quint8 inputCount() const;

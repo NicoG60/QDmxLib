@@ -19,7 +19,7 @@ public:
     QString name() const override { return QStringLiteral("e131"); }
     QString displayName() const override { return QStringLiteral("E131"); }
 
-    Q_INVOKABLE virtual QVariantMap dumpCongig() const override;
+    Q_INVOKABLE virtual QVariantMap dumpConfig() const override;
     Q_INVOKABLE virtual bool loadConfig(const QVariantMap& data) override;
 
     QString sourceName() const;

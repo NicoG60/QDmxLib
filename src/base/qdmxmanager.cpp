@@ -212,7 +212,7 @@ QVariantMap QDmxManager::dumpConfig() const
 
     QVariantMap drivers;
     for(auto driver : d->_allDrivers)
-        drivers.insert(driver->name(), driver->dumpCongig());
+        drivers.insert(driver->name(), driver->dumpConfig());
 
     QVariantList inputPatch;
     for(const auto& info : std::as_const(d->_inputPatch))

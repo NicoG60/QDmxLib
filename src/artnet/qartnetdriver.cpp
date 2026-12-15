@@ -39,11 +39,11 @@ QArtnetDriver::QArtnetDriver(QDmxManager* parent) :
 
 }
 
-QVariantMap QArtnetDriver::dumpCongig() const
+QVariantMap QArtnetDriver::dumpConfig() const
 {
     Q_D(const QArtnetDriver);
 
-    auto data = QDmxGenericNetworkDriver::dumpCongig();
+    auto data = QDmxGenericNetworkDriver::dumpConfig();
     data["short_name"] = d->_shortName;
     data["long_name"] = d->_longName;
 

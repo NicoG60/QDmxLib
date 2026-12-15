@@ -83,7 +83,7 @@ bool QDmxDevice::isStarted() const
     return d_func()->_started;
 }
 
-QVariantMap QDmxDevice::dumpCongig()
+QVariantMap QDmxDevice::dumpConfig()
 {
     return {{ "name", name() }};
 }
