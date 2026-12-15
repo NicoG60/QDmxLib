@@ -85,7 +85,7 @@ public:
     }
 
     Q_INVOKABLE QDmxDriver* getDriver(const QString& name) const { return driver(name); }
-    Q_INVOKABLE QDmxDriver* getDevice(const QString& driver, const QString& name) const { return device(driver, name); }
+    Q_INVOKABLE QDmxDevice* getDevice(const QString& driver, const QString& name) const { return device(driver, name); }
 
     Q_INVOKABLE bool patch(QDmxDevice* device, quint8 port, quint8 universe, MergeType type = LTP);
     Q_INVOKABLE bool patch(const QString& driver, const QString& name, quint8 port, quint8 universe, MergeType type = LTP);
