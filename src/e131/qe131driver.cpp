@@ -17,28 +17,26 @@ public:
 
     const QLoggingCategory& logCategory() const override { return qdmxlibE313Driver(); }
 
-    bool loadConfigHook(const QJsonObject& config) override;
-    bool saveConfigHook(QJsonObject& config) override;
-
-    QString _sourceName;
+    QString _sourceName = "QDmxLib";
 };
-
-bool QE131DriverPrivate::loadConfigHook(const QJsonObject& config)
-{
-    _sourceName = config["source_name"].toString("QDmxLib");
-    return true;
-}
-
-bool QE131DriverPrivate::saveConfigHook(QJsonObject& config)
-{
-    config["source_name"] = _sourceName;
-    return true;
-}
 
 QE131Driver::QE131Driver(QDmxManager* parent) :
     QDmxGenericNetworkDriver(*new QE131DriverPrivate(parent), parent)
 {
 
+}
+
+QVariantMap QE131Driver::dumpCongig() const
+{
+    auto data = QDmxGenericNetworkDriver::dumpCongig();
+    data["source_name"] = d_func()->_sourceName;
+    return data;
+}
+
+bool QE131Driver::loadConfig(const QVariantMap& data)
+{
+    setSourceName(data.value("source_name", sourceName()).toString());
+    return QDmxGenericNetworkDriver::loadConfig(data);
 }
 
 QString QE131Driver::sourceName() const
@@ -48,7 +46,12 @@ QString QE131Driver::sourceName() const
 
 void QE131Driver::setSourceName(const QString& n)
 {
-    d_func()->_sourceName = n;
+    Q_D(QE131Driver);
+    if(d->_sourceName != n)
+    {
+        d->_sourceName = n;
+        emit sourceNameChanged();
+    }
 }
 
 QDmxGenericNetworkDevice* QE131Driver::createDevice(const QNetworkInterface& iface,

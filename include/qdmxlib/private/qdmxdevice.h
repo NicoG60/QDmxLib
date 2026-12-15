@@ -2,6 +2,7 @@
 #define QDMXDEVICE_H
 
 #include <QObject>
+#include <QVariantMap>
 
 class QDmxDriver;
 class QDmxManager;
@@ -33,6 +34,9 @@ public:
     QDmxManager* manager() const;
 
     bool isStarted() const;
+
+    Q_INVOKABLE virtual QVariantMap dumpCongig();
+    Q_INVOKABLE virtual bool loadConfig(const QVariantMap& data);
 
     quint8 inputCount() const;
     quint8 outputCount() const;

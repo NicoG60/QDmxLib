@@ -83,6 +83,16 @@ bool QDmxDevice::isStarted() const
     return d_func()->_started;
 }
 
+QVariantMap QDmxDevice::dumpCongig()
+{
+    return {{ "name", name() }};
+}
+
+bool QDmxDevice::loadConfig(const QVariantMap& data)
+{
+    return data.value("name").toString() == name();
+}
+
 quint8 QDmxDevice::inputCount() const
 {
     return d_func()->_inputCount;

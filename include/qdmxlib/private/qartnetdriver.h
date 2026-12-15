@@ -31,6 +31,9 @@ public:
     QArtnetDriver(QDmxManager* parent = nullptr);
     ~QArtnetDriver() override = default;
 
+    Q_INVOKABLE virtual QVariantMap dumpCongig() const override;
+    Q_INVOKABLE virtual bool loadConfig(const QVariantMap& data) override;
+
     QString name() const override { return QStringLiteral("artnet"); }
     QString displayName() const override { return QStringLiteral("Art-Net"); }
 

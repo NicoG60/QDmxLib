@@ -14,9 +14,6 @@ public:
 
     const QLoggingCategory& logCategory() const override { return qdmxlibArtnetDriverCategory(); }
 
-    bool loadConfigHook(const QJsonObject& config) override;
-    bool saveConfigHook(QJsonObject& config) override;
-
     void sendPollReply();
 
     QString _shortName = "QDmxLib";
@@ -26,84 +23,6 @@ public:
 
     QMap<QString, quint16> _artnetAddresses;
 };
-
-bool QArtnetDriverPrivate::loadConfigHook(const QJsonObject& config)
-{
-    _shortName = config["short_name"].toString("QDmxLib");
-    _longName = config["long_name"].toString("QDmxLib - ArtNet Driver");
-
-    auto s = config["style"].toString("controller");
-    if(s == "controller")
-        _style = QArtnetDriver::Controller;
-    else if(s == "media")
-        _style = QArtnetDriver::Media;
-    else if(s == "route")
-        _style = QArtnetDriver::Route;
-    else if(s == "backup")
-        _style = QArtnetDriver::Backup;
-    else if(s == "config")
-        _style = QArtnetDriver::Config;
-    else if(s == "visual")
-        _style = QArtnetDriver::Visual;
-    else
-        _style = QArtnetDriver::Node;
-
-    for(auto it = config.begin(); it != config.end(); ++it)
-    {
-        if(it.key() == "enabled" ||
-           it.key() == "short_name" ||
-           it.key() == "long_name" ||
-           it.key() == "style")
-            continue;
-
-        _artnetAddresses.insert(it.key(), it.value().toInt());
-    }
-
-    return true;
-}
-
-bool QArtnetDriverPrivate::saveConfigHook(QJsonObject& config)
-{
-    config["short_name"] = _shortName;
-    config["long_name"] = _longName;
-
-    switch(_style)
-    {
-    default:
-    case QArtnetDriver::Node:
-        config["style"] = "node";
-        break;
-
-    case QArtnetDriver::Controller:
-        config["style"] = "controller";
-        break;
-
-    case QArtnetDriver::Media:
-        config["style"] = "media";
-        break;
-
-    case QArtnetDriver::Route:
-        config["style"] = "route";
-        break;
-
-    case QArtnetDriver::Backup:
-        config["style"] = "backup";
-        break;
-
-    case QArtnetDriver::Config:
-        config["style"] = "config";
-        break;
-
-    case QArtnetDriver::Visual:
-        config["style"] = "visual";
-        break;
-    }
-
-    for(auto it = _artnetAddresses.begin(); it != _artnetAddresses.end(); ++it)
-        config[it.key()] = it.value();
-
-    return true;
-}
 
 void QArtnetDriverPrivate::sendPollReply()
 {
@@ -118,6 +37,86 @@ QArtnetDriver::QArtnetDriver(QDmxManager* parent) :
     QDmxGenericNetworkDriver(*new QArtnetDriverPrivate(parent), parent)
 {
 
+}
+
+QVariantMap QArtnetDriver::dumpCongig() const
+{
+    Q_D(const QArtnetDriver);
+
+    auto data = QDmxGenericNetworkDriver::dumpCongig();
+    data["short_name"] = d->_shortName;
+    data["long_name"] = d->_longName;
+
+    switch(d->_style)
+    {
+    default:
+    case QArtnetDriver::Node:
+        data["style"] = "node";
+        break;
+
+    case QArtnetDriver::Controller:
+        data["style"] = "controller";
+        break;
+
+    case QArtnetDriver::Media:
+        data["style"] = "media";
+        break;
+
+    case QArtnetDriver::Route:
+        data["style"] = "route";
+        break;
+
+    case QArtnetDriver::Backup:
+        data["style"] = "backup";
+        break;
+
+    case QArtnetDriver::Config:
+        data["style"] = "config";
+        break;
+
+    case QArtnetDriver::Visual:
+        data["style"] = "visual";
+        break;
+    }
+
+    QVariantMap addresses;
+    for(auto it = d->_artnetAddresses.begin(); it != d->_artnetAddresses.end(); ++it)
+        addresses[it.key()] = it.value();
+
+    data["addresses"] = addresses;
+
+    return data;
+}
+
+bool QArtnetDriver::loadConfig(const QVariantMap& data)
+{
+    Q_D(QArtnetDriver);
+
+    setShortName(data.value("short_name", d->_shortName).toString());
+    setLongName(data.value("long_name", d->_longName).toString());
+
+    auto s = data.value("style").toString();
+    if(s == "controller")
+        setStyle(QArtnetDriver::Controller);
+    else if(s == "media")
+        setStyle(QArtnetDriver::Media);
+    else if(s == "route")
+        setStyle(QArtnetDriver::Route);
+    else if(s == "backup")
+        setStyle(QArtnetDriver::Backup);
+    else if(s == "config")
+        setStyle(QArtnetDriver::Config);
+    else if(s == "visual")
+        setStyle(QArtnetDriver::Visual);
+    else if(s == "node")
+        setStyle(QArtnetDriver::Node);
+
+    auto addresses = data.value("addresses").toMap();
+    d->_artnetAddresses.clear();
+    for(auto it = addresses.begin(); it != addresses.end(); ++it)
+        d->_artnetAddresses.insert(it.key(), it.value().toInt());
+
+    return QDmxGenericNetworkDriver::loadConfig(data);
 }
 
 quint16 QArtnetDriver::artnetAddress(const QString& iface) const

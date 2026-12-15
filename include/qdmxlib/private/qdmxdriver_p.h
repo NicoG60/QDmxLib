@@ -15,14 +15,6 @@ public:
 
     virtual const QLoggingCategory& logCategory() const = 0;
 
-    bool loadConfig();
-    bool saveConfig();
-
-    QString configPath() const;
-
-    virtual bool loadConfigHook(const QJsonObject& config) { Q_UNUSED(config) return true; }
-    virtual bool saveConfigHook(QJsonObject& config) { Q_UNUSED(config) return true; };
-
     template<class T>
     QList<QDmxDevice*> convert(const QList<T*>& devices) const
     {

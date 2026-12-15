@@ -30,7 +30,6 @@ void TestDmx::initTestCase()
 {
     QVERIFY(QDmxManager::instance()->init());
     QVERIFY(QDmxManager::instance()->isInitialised());
-    QVERIFY(!QDmxManager::instance()->configEnabled());
 }
 
 void TestDmx::cleanupTestCase()

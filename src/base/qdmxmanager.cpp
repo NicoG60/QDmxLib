@@ -34,8 +34,6 @@ public:
     QDmxManager* q_ptr = nullptr;
 
     bool    _initialised = false;
-    bool    _configEnabled = false;
-    QString _configLocation;
     QList<QDmxDriver*> _allDrivers;
 
     Patch _inputPatch;
@@ -159,17 +157,8 @@ QDmxManager::~QDmxManager()
 
 QDmxManager* QDmxManager::instance()
 {
-/*
-    static QDmxManager* inst = nullptr;
-
-    if(!inst)
-        inst = new QDmxManager(QCoreApplication::instance());
-
-    return inst;
-/*/
     static QDmxManager inst;
     return &inst;
-//*/
 }
 
 bool QDmxManager::init()
@@ -217,54 +206,84 @@ bool QDmxManager::teardown()
     return success;
 }
 
-void QDmxManager::setConfigEnabled(bool en)
+QVariantMap QDmxManager::dumpConfig() const
 {
-    Q_D(QDmxManager);
+    Q_D(const QDmxManager);
 
-    if(d->_initialised)
+    QVariantMap drivers;
+    for(auto driver : d->_allDrivers)
+        drivers.insert(driver->name(), driver->dumpCongig());
+
+    QVariantList inputPatch;
+    for(const auto& info : std::as_const(d->_inputPatch))
     {
-        qCWarning(qdmxlibCategory) << "Manager is already initialised. No effect.";
-        return;
+        inputPatch << QVariantMap {
+            { "driver", info.device->driver()->name() },
+            { "device", info.device->name() },
+            { "port", info.port },
+            { "universe", info.universe }
+        };
     }
 
-    if(en != d->_configEnabled)
+    QVariantList outputPatch;
+    for(const auto& info : std::as_const(d->_outputPatch))
     {
-        d->_configEnabled = en;
-
-        if(en)
-        {
-            if(d->_configLocation.isEmpty())
-            {
-                qCWarning(qdmxlibCategory) << "No config location set, using the default \"./\"";
-                d->_configLocation = "./";
-            }
-            else
-                qCDebug(qdmxlibCategory) << "Config files enabled using location:" << d->_configLocation;
-        }
-    }
-}
-
-bool QDmxManager::configEnabled() const
-{
-    return d_func()->_configEnabled;
-}
-
-void QDmxManager::setConfigLocation(const QString& configLocation)
-{
-    Q_D(QDmxManager);
-    if(d->_initialised)
-    {
-        qCWarning(qdmxlibCategory) << "Manager is already initialised. No effect.";
-        return;
+        outputPatch << QVariantMap {
+            { "driver", info.device->driver()->name() },
+            { "device", info.device->name() },
+            { "port", info.port },
+            { "universe", info.universe }
+        };
     }
 
-    d->_configLocation = configLocation;
-    qCDebug(qdmxlibCategory) << "Config file location changed to:" << configLocation;
+    return {
+        { "drivers", drivers },
+        { "input_patch", inputPatch },
+        { "output_patch", outputPatch }
+    };
 }
 
-QString QDmxManager::configLocation() const
+bool QDmxManager::loadConfig(const QVariantMap& data)
 {
-    return d_func()->_configLocation;
+    bool success = true;
+
+    auto drivers = data["drivers"].toMap();
+    for(auto it = drivers.begin(); it != drivers.end(); ++it)
+    {
+        auto d = driver(it.key());
+        if(!d)
+            continue;
+
+        success &= d->loadConfig(it.value().toMap());
+    }
+
+    auto inputPatch = data["input_patch"].toList();
+    for(const auto& v : std::as_const(inputPatch))
+    {
+        auto info = v.toMap();
+
+        const auto driver = info["driver"].toString();
+        const auto device = info["device"].toString();
+        const quint8 port = info["port"].toUInt();
+        const quint8 universe = info["universe"].toUInt();
+
+        success &= patch(Input, driver, device, port, universe);
+    }
+
+    auto outputPatch = data["output_patch"].toList();
+    for(const auto& v : std::as_const(outputPatch))
+    {
+        auto info = v.toMap();
+
+        const auto driver = info["driver"].toString();
+        const auto device = info["device"].toString();
+        const quint8 port = info["port"].toUInt();
+        const quint8 universe = info["universe"].toUInt();
+
+        success &= patch(Output, driver, device, port, universe);
+    }
+
+    return success;
 }
 
 QList<QDmxDriver*> QDmxManager::availableDrivers() const

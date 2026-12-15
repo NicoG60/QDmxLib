@@ -58,11 +58,8 @@ public:
     Q_INVOKABLE bool isInitialised() const;
     Q_INVOKABLE bool teardown();
 
-    Q_INVOKABLE void setConfigEnabled(bool en);
-    Q_INVOKABLE bool configEnabled() const;
-
-    Q_INVOKABLE void setConfigLocation(const QString& configLocation);
-    Q_INVOKABLE QString configLocation() const;
+    Q_INVOKABLE QVariantMap dumpConfig() const;
+    Q_INVOKABLE bool loadConfig(const QVariantMap& data);
 
     Q_INVOKABLE QList<QDmxDriver*> availableDrivers() const;
     Q_INVOKABLE QList<QDmxDevice*> availableDevices() const;

@@ -22,72 +22,6 @@ public:
     QDmxDevice* _device = nullptr;
 };
 
-bool QDmxDriverPrivate::loadConfig()
-{
-    auto path = configPath();
-
-    qCDebug(logCategory) << "loading configuration at:" << path;
-
-    QJsonObject config;
-    if(QFile::exists(path))
-    {
-        QFile file(path);
-        if(!file.open(QFile::ReadOnly | QFile::Text))
-        {
-            qCWarning(logCategory) << "Couldn't open config file" << path;
-            return false;
-        }
-
-        auto data = file.readAll();
-        QJsonParseError err;
-        auto doc = QJsonDocument::fromJson(data, &err);
-
-        if(err.error != QJsonParseError::NoError)
-        {
-            qCWarning(logCategory) << "Error reading config file" << path;
-            qCWarning(logCategory) << err.errorString();
-            return false;
-        }
-
-        config = doc.object();
-        _enabled = config.value("enabled").toBool();
-    }
-
-    return loadConfigHook(config);
-}
-
-bool QDmxDriverPrivate::saveConfig()
-{
-    auto path = configPath();
-    qCDebug(logCategory) << "saving configuration at:" << path;
-
-    QJsonObject config;
-    config["enabled"] = _enabled;
-
-    if(!saveConfigHook(config))
-        return false;
-
-    QJsonDocument doc(config);
-
-    QFile file(path);
-    if(!file.open(QFile::WriteOnly | QFile::Text))
-    {
-        qCWarning(logCategory) << "Couldn't open config file" << path;
-        return false;
-    }
-
-    file.write(doc.toJson(QJsonDocument::Indented));
-
-    return true;
-}
-
-QString QDmxDriverPrivate::configPath() const
-{
-    Q_Q(const QDmxDriver);
-    QDir configDir(_manager->configLocation());
-    return configDir.absoluteFilePath(q->name() + ".json");
-}
-
 QDmxDriver::~QDmxDriver()
 {
 }
@@ -107,6 +41,37 @@ bool QDmxDriver::isLoaded() const
 {
     Q_D(const QDmxDriver);
     return d->_loaded;
+}
+
+QVariantMap QDmxDriver::dumpCongig() const
+{
+    QVariantMap devs;
+    for(auto d : availableDevices())
+        devs.insert(d->name(), d->dumpCongig());
+
+    return {
+        { "enabled", d_func()->_enabled },
+        { "devices", devs }
+    };
+}
+
+bool QDmxDriver::loadConfig(const QVariantMap& data)
+{
+    bool success = true;
+
+    auto devs = data.value("devices").toMap();
+    for(auto it = devs.begin(); it != devs.end(); ++it)
+    {
+        auto data = it.value().toMap();
+        auto dev = device(it.key());
+        if(!dev)
+            continue;
+
+        success &= dev->loadConfig(data);
+    }
+
+    setEnabled(data.value("enabled", false).toBool());
+    return success;
 }
 
 QDmxDevice* QDmxDriver::device(const QString& name) const
@@ -164,12 +129,6 @@ bool QDmxDriver::load()
         return true;
     }
 
-    if(d->_manager->configEnabled() && !d->loadConfig())
-    {
-        qCWarning(d->logCategory) << "driver failed to load from config.";
-        return false;
-    }
-
     if(d->_enabled)
         enabledHook();
 
@@ -189,9 +148,6 @@ bool QDmxDriver::unload()
         qCWarning(d->logCategory) << "driver is not loaded.";
         return true;
     }
-
-    if(d->_manager->configEnabled() && !d->saveConfig())
-        qCWarning(d->logCategory) << "driver failed to save to config.";
 
     if(d->_enabled)
         disabledHook();
