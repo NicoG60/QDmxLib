@@ -28,7 +28,7 @@ public:
                          quint16 vid,
                          quint16 pid,
                          quint32 id,
-                         QDmxUsbDevice::Backend backend,
+                         QDmxUsbDriver::Backend backend,
                          QDmxDriver* parent) :
         QDmxDevicePrivate(parent),
         _name(name),
@@ -40,17 +40,17 @@ public:
         _id(id)
     {
         switch (backend) {
-        case QDmxUsbDevice::LibFTDI:
+        case QDmxUsbDriver::LibFTDI:
 #ifdef QDMXLIB_HAS_FTDI
             _backend.reset(new QDmxFTDIBackend(this));
 #endif
             break;
-        case QDmxUsbDevice::FTD2XX:
+        case QDmxUsbDriver::FTD2XX:
 #ifdef QDMXLIB_HAS_FTD2XX
             _backend.reset(new QDmxFTD2XXBackend(this));
 #endif
             break;
-        case QDmxUsbDevice::Serial:
+        case QDmxUsbDriver::Serial:
 #ifdef QDMXLIB_HAS_QTSERIAL
             _backend.reset(new QDmxSerialBackend(this));
 #endif

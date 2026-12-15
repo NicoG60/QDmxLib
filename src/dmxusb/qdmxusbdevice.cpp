@@ -117,7 +117,7 @@ QDmxUsbDevice::QDmxUsbDevice(const QString& name,
                              quint16 vid,
                              quint16 pid,
                              quint32 id,
-                             QDmxUsbDevice::Backend backend,
+                             QDmxUsbDriver::Backend backend,
                              QDmxUsbDriver* parent) :
     QDmxDevice(*new QDmxUsbDevicePrivate(name, serial, vendor, vid, pid, id, backend, parent), parent)
 {
@@ -134,7 +134,7 @@ QDmxUsbDevice::~QDmxUsbDevice()
     delete d->_iface;
 }
 
-QDmxUsbDevice::Backend QDmxUsbDevice::backend() const
+QDmxUsbDriver::Backend QDmxUsbDevice::backend() const
 {
     return d_func()->_backend->backend();
 }

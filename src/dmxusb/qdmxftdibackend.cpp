@@ -79,11 +79,11 @@ bool QDmxFTDIBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDriver*
                                usb_desc.idVendor,
                                usb_desc.idProduct,
                                id++,
-                               QDmxUsbDevice::LibFTDI,
+                               QDmxUsbDriver::LibFTDI,
                                parent);
     }
 
-    shouldEmit |= clear(QDmxUsbDevice::LibFTDI, devices, tmp);
+    shouldEmit |= clear(QDmxUsbDriver::LibFTDI, devices, tmp);
 
     ftdi_free(context);
 

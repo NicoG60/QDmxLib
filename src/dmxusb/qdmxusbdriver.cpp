@@ -61,6 +61,25 @@ QList<QDmxDevice*> QDmxUsbDriver::availableDevices() const
     return d->convert(d->_devices);
 }
 
+QList<QDmxUsbDriver::Backend> QDmxUsbDriver::availableBackends() const
+{
+    QList<QDmxUsbDriver::Backend> backends;
+
+#ifdef QDMXLIB_HAS_FTDI
+    backends << LibFTDI;
+#endif
+
+#ifdef QDMXLIB_HAS_FTD2XX
+    backends << FTD2XX;
+#endif
+
+#ifdef QDMXLIB_HAS_QTSERIAL
+    backends << Serial;
+#endif
+
+    return backends;
+}
+
 void QDmxUsbDriver::pollDevices()
 {
     Q_D(QDmxUsbDriver);

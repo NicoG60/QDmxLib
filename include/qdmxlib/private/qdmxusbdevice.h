@@ -2,6 +2,7 @@
 #define QDMXUSBDEVICE_H
 
 #include "qdmxdevice.h"
+#include "qdmxusbdriver.h"
 #include <QDebug>
 
 class QDmxUsbBackend;
@@ -22,7 +23,7 @@ class Q_DECL_EXPORT QDmxUsbDevice : public QDmxDevice
     friend class QNanoDmx;
     friend class QVinceUsbDmx;
 
-    Q_PROPERTY(QDmxUsbDevice::Backend backend READ backend FINAL CONSTANT)
+    Q_PROPERTY(QDmxUsbDriver::Backend backend READ backend FINAL CONSTANT)
     Q_PROPERTY(QString officialName READ officialName FINAL CONSTANT)
     Q_PROPERTY(QDmxUsbDevice::Type type READ type FINAL CONSTANT)
     Q_PROPERTY(QString serialNumber READ serialNumber FINAL CONSTANT)
@@ -44,14 +45,6 @@ public:
     };
     Q_ENUM(Type)
 
-    enum Backend
-    {
-        LibFTDI,
-        FTD2XX,
-        Serial
-    };
-    Q_ENUM(Backend)
-
 public:
     QDmxUsbDevice(const QString& name,
                   const QString& serial,
@@ -59,11 +52,11 @@ public:
                   quint16 vid,
                   quint16 pid,
                   quint32 id,
-                  Backend backend,
+                  QDmxUsbDriver::Backend backend,
                   QDmxUsbDriver* parent = nullptr);
     ~QDmxUsbDevice() override;
 
-    Backend backend() const;
+    QDmxUsbDriver::Backend backend() const;
 
     QString name() const override;
     QString officialName() const;

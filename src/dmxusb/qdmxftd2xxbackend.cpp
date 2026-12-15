@@ -66,11 +66,11 @@ bool QDmxFTD2XXBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDrive
                                vid,
                                pid,
                                i,
-                               QDmxUsbDevice::FTD2XX,
+                               QDmxUsbDriver::FTD2XX,
                                parent);
     }
 
-    shouldEmit |= clear(QDmxUsbDevice::FTD2XX, devices, tmp);
+    shouldEmit |= clear(QDmxUsbDriver::FTD2XX, devices, tmp);
 
     return shouldEmit;
 }

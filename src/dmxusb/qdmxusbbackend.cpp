@@ -44,7 +44,7 @@ bool QDmxUsbBackend::dealWith(QList<QDmxUsbDevice*>& devices,
                               quint16 vid,
                               quint16 pid,
                               quint32 id,
-                              QDmxUsbDevice::Backend backend,
+                              QDmxUsbDriver::Backend backend,
                               QDmxUsbDriver* parent)
 {
     auto find_dev = [&](QDmxUsbDevice* _d)
@@ -79,7 +79,7 @@ bool QDmxUsbBackend::dealWith(QList<QDmxUsbDevice*>& devices,
     }
 }
 
-bool QDmxUsbBackend::clear(QDmxUsbDevice::Backend backend,
+bool QDmxUsbBackend::clear(QDmxUsbDriver::Backend backend,
                            QList<QDmxUsbDevice*>& devices,
                            QList<QDmxUsbDevice*>& tmp)
 {

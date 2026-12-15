@@ -37,7 +37,7 @@ bool QDmxSerialBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDrive
                                info.vendorIdentifier(),
                                info.productIdentifier(),
                                id++,
-                               QDmxUsbDevice::Serial,
+                               QDmxUsbDriver::Serial,
                                parent);
 
         if(result)
@@ -46,7 +46,7 @@ bool QDmxSerialBackend::pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDrive
         shouldEmit |= result;
     }
 
-    shouldEmit |= clear(QDmxUsbDevice::Serial, devices, tmp);
+    shouldEmit |= clear(QDmxUsbDriver::Serial, devices, tmp);
 
     return shouldEmit;
 }

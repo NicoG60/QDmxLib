@@ -10,7 +10,7 @@ public:
     QDmxUsbBackend(QDmxUsbDevicePrivate* device);
     virtual ~QDmxUsbBackend();
 
-    virtual QDmxUsbDevice::Backend backend() const  = 0;
+    virtual QDmxUsbDriver::Backend backend() const  = 0;
 
     virtual QByteArray readLabel(quint8 label, int& code) = 0;
 
@@ -38,9 +38,9 @@ public:
                          const QString& vendor,
                          quint16 vid,
                          quint16 pid, quint32 id,
-                         QDmxUsbDevice::Backend backend,
+                         QDmxUsbDriver::Backend backend,
                          QDmxUsbDriver* parent);
-    static bool clear(QDmxUsbDevice::Backend backend,
+    static bool clear(QDmxUsbDriver::Backend backend,
                       QList<QDmxUsbDevice*>& devices,
                       QList<QDmxUsbDevice*>& tmp);
 

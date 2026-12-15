@@ -15,7 +15,7 @@ public:
     QDmxSerialBackend(QDmxUsbDevicePrivate* device);
     ~QDmxSerialBackend() override;
 
-    inline QDmxUsbDevice::Backend backend() const override { return QDmxUsbDevice::Serial; }
+    inline QDmxUsbDriver::Backend backend() const override { return QDmxUsbDriver::Serial; }
 
     static bool pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDriver* parent);
 

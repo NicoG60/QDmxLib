@@ -119,7 +119,7 @@ endif()
 if(FTD2XX_FOUND)
 message(STATUS "Build with FTD2XX support")
     target_link_libraries(QDmxLib PRIVATE FTDI::ftd2xx)
-    target_compile_definitions(QDmxLib PRIVATE HAVE_FTD2XX)
+    target_compile_definitions(QDmxLib PRIVATE QDMXLIB_HAS_FTD2XX)
 endif()
 
 if(TARGET Qt::SerialPort)

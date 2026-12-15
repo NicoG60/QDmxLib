@@ -13,7 +13,7 @@ public:
     QDmxFTDIBackend(QDmxUsbDevicePrivate* device);
     ~QDmxFTDIBackend() override;
 
-    inline QDmxUsbDevice::Backend backend() const override { return QDmxUsbDevice::LibFTDI; }
+    inline QDmxUsbDriver::Backend backend() const override { return QDmxUsbDriver::LibFTDI; }
 
     static bool pollDevices(QList<QDmxUsbDevice*>& devices, QDmxUsbDriver* parent);
 
