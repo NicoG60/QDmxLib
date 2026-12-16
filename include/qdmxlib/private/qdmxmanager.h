@@ -136,7 +136,7 @@ public:
     Q_INVOKABLE QByteArray readInputData(quint8 universe) const;
     Q_INVOKABLE QByteArray readOutputData(quint8 universe) const;
 
-    Q_INVOKABLE QList<quint8> patchedUniverse(PortType portType) const;
+    Q_INVOKABLE QList<quint8> patchedUniverses(PortType portType) const;
 
 public slots:
     bool writeData(quint8 universe, quint16 channel, quint8 data);
