@@ -850,6 +850,15 @@ QByteArray QDmxManager::readOutputData(quint8 universe) const
     return d_func()->_outputData.value(universe);
 }
 
+QList<quint8> QDmxManager::patchedUniverse(PortType portType) const
+{
+    Q_D(const QDmxManager);
+    if(portType == Input)
+        return d->_inputPatch.keys();
+    else
+        return d->_outputPatch.keys();
+}
+
 bool QDmxManager::writeData(quint8 universe, quint16 channel, quint8 data)
 {
     Q_D(QDmxManager);
